@@ -13,6 +13,12 @@ type OperatorSearchSelectProps = {
 
 const ALL_OPTION_ID = "";
 
+function historicalLabel(candidate: OperatorNameCandidate) {
+  if (!candidate.email) return `${candidate.displayName}（按姓名匹配）`;
+  return candidate.displayName && candidate.displayName !== candidate.email
+    ? `${candidate.displayName} · ${candidate.email}` : candidate.email;
+}
+
 export function OperatorSearchSelect({ users, nameCandidates = [], value, onChange }: OperatorSearchSelectProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -36,7 +42,7 @@ export function OperatorSearchSelect({ users, nameCandidates = [], value, onChan
     return [
       { id: ALL_OPTION_ID, label: "全部操作人" },
       ...matched.map((user) => ({ id: String(user.id), label: userDisplayLabel(user) })),
-      ...matchedNames.map((candidate) => ({ id: candidate.key, label: `${userDisplayLabel(candidate)}（按姓名匹配）` })),
+      ...matchedNames.map((candidate) => ({ id: candidate.key, label: historicalLabel(candidate) })),
     ];
   }, [sortedUsers, sortedNames, query]);
 
@@ -99,7 +105,7 @@ export function OperatorSearchSelect({ users, nameCandidates = [], value, onChan
         onClick={() => (open ? setOpen(false) : openPanel())}
       >
         <span className="operator-select-value">
-          {selectedUser ? userDisplayLabel(selectedUser) : selectedName ? `${userDisplayLabel(selectedName)}（按姓名匹配）` : "全部操作人"}
+          {selectedUser ? userDisplayLabel(selectedUser) : selectedName ? historicalLabel(selectedName) : "全部操作人"}
         </span>
         <span className="operator-select-caret" aria-hidden="true">▾</span>
       </button>
@@ -128,6 +134,7 @@ export function OperatorSearchSelect({ users, nameCandidates = [], value, onChan
                 key={option.id || "all"}
                 id={`${listId}-option-${index}`}
                 role="option"
+                title={option.label}
                 aria-selected={option.id === value}
                 data-option-index={index}
                 className={`operator-select-option${index === activeIndex ? " is-active" : ""}${option.id === value ? " is-selected" : ""}`}

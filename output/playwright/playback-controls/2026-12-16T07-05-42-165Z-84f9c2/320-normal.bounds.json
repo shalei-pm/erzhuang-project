@@ -1,0 +1,83 @@
+{
+  "viewport": {
+    "width": 320,
+    "height": 740
+  },
+  "overflow": false,
+  "buttons": [
+    {
+      "name": "暂停",
+      "x": 33,
+      "y": 342.375,
+      "width": 30,
+      "height": 30,
+      "right": 63,
+      "bottom": 372.375
+    },
+    {
+      "name": "快进10秒",
+      "x": 63,
+      "y": 342.375,
+      "width": 30,
+      "height": 30,
+      "right": 93,
+      "bottom": 372.375
+    },
+    {
+      "name": "开启声音",
+      "x": 93,
+      "y": 342.375,
+      "width": 30,
+      "height": 30,
+      "right": 123,
+      "bottom": 372.375
+    },
+    {
+      "name": "选择倍速",
+      "x": 149,
+      "y": 342.375,
+      "width": 48,
+      "height": 30,
+      "right": 197,
+      "bottom": 372.375
+    },
+    {
+      "name": "截图",
+      "x": 197,
+      "y": 342.375,
+      "width": 30,
+      "height": 30,
+      "right": 227,
+      "bottom": 372.375
+    },
+    {
+      "name": "横屏查看",
+      "x": 227,
+      "y": 342.375,
+      "width": 30,
+      "height": 30,
+      "right": 257,
+      "bottom": 372.375
+    },
+    {
+      "name": "全屏",
+      "x": 257,
+      "y": 342.375,
+      "width": 30,
+      "height": 30,
+      "right": 287,
+      "bottom": 372.375
+    }
+  ],
+  "slider": {
+    "x": 33,
+    "y": 306.375,
+    "width": 254,
+    "height": 34,
+    "right": 287,
+    "bottom": 340.375
+  },
+  "sheet": null,
+  "opaque": 12960,
+  "varied": 8581
+}

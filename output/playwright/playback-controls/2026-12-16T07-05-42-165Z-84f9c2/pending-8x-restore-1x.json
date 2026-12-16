@@ -1,0 +1,239 @@
+{
+  "players": [
+    {
+      "id": 1,
+      "hasPlayed": true,
+      "stopCount": 1,
+      "monitor": false,
+      "audioGestureListener": false,
+      "socket": false,
+      "audioContexts": [],
+      "running": false,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=cbf1c00b-c13c-4651-b57c-746328e407aa&id=1",
+      "time": null,
+      "pts": null,
+      "volume": 0,
+      "mutedBySpeed": false,
+      "pendingRate": null,
+      "renders": 4,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      },
+      "sourcePTS": 163716,
+      "containerPTS": 27341,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 1,
+      "sourceFrame": 4,
+      "presentedAt": 315.5,
+      "repeatedRecordedFrames": 0,
+      "worklet": false,
+      "audioPackets": 0,
+      "audioSignal": null,
+      "audioGestureReady": false,
+      "audioPreparations": []
+    },
+    {
+      "id": 2,
+      "hasPlayed": true,
+      "stopCount": 2,
+      "monitor": false,
+      "audioGestureListener": false,
+      "socket": false,
+      "audioContexts": [],
+      "running": false,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=cbf1c00b-c13c-4651-b57c-746328e407aa&id=2",
+      "time": null,
+      "pts": null,
+      "volume": 0,
+      "mutedBySpeed": false,
+      "pendingRate": null,
+      "renders": 33,
+      "control": {
+        "phase": "failed",
+        "requestedRate": 8,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": 0,
+        "ack": "accepted",
+        "observedRate": null,
+        "failure": "stopped",
+        "timeSource": "container"
+      },
+      "sourcePTS": 1630925,
+      "containerPTS": 225463,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 8,
+      "sourceFrame": 33,
+      "presentedAt": 1764,
+      "playbackCallback": {
+        "elapsedSeconds": 0.218564,
+        "recordedUnixSeconds": null
+      },
+      "repeatedRecordedFrames": 0,
+      "worklet": false,
+      "audioPackets": 0,
+      "audioSignal": null,
+      "audioGestureReady": false,
+      "audioPreparations": []
+    },
+    {
+      "id": 3,
+      "hasPlayed": true,
+      "stopCount": 0,
+      "monitor": true,
+      "audioGestureListener": true,
+      "socket": true,
+      "audioContexts": [],
+      "running": true,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=cbf1c00b-c13c-4651-b57c-746328e407aa&id=3",
+      "time": 1.645103,
+      "pts": 1651992,
+      "volume": 0,
+      "mutedBySpeed": false,
+      "pendingRate": null,
+      "renders": 241,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      },
+      "sourcePTS": 9892174,
+      "containerPTS": 1651992,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 1,
+      "sourceFrame": 241,
+      "presentedAt": 11698.5,
+      "playbackCallback": {
+        "elapsedSeconds": 1.645103,
+        "recordedUnixSeconds": null
+      },
+      "repeatedRecordedFrames": 0,
+      "worklet": false,
+      "audioPackets": 0,
+      "audioSignal": null,
+      "audioGestureReady": false,
+      "audioPreparations": []
+    }
+  ],
+  "events": [
+    {
+      "type": "play",
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=cbf1c00b-c13c-4651-b57c-746328e407aa&id=1",
+      "at": 148
+    },
+    {
+      "type": "stop",
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=cbf1c00b-c13c-4651-b57c-746328e407aa&id=1",
+      "mediaTime": null,
+      "recordedUnixSeconds": null,
+      "at": 333.60000002384186
+    },
+    {
+      "type": "play",
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=cbf1c00b-c13c-4651-b57c-746328e407aa&id=2",
+      "at": 399.4000000357628
+    },
+    {
+      "type": "stop",
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=cbf1c00b-c13c-4651-b57c-746328e407aa&id=2",
+      "mediaTime": 0.218564,
+      "recordedUnixSeconds": null,
+      "at": 1779.4000000357628
+    },
+    {
+      "type": "stop",
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=cbf1c00b-c13c-4651-b57c-746328e407aa&id=2",
+      "mediaTime": null,
+      "recordedUnixSeconds": null,
+      "at": 1781.6000000238419
+    },
+    {
+      "type": "play",
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=cbf1c00b-c13c-4651-b57c-746328e407aa&id=3",
+      "at": 1797.800000011921
+    }
+  ],
+  "speedRequests": [
+    {
+      "playerId": 2,
+      "rate": 8,
+      "at": 1747.699999988079,
+      "status": "rejected",
+      "settledAt": 1781.800000011921,
+      "error": "Playback stopped",
+      "diagnostic": {
+        "phase": "failed",
+        "requestedRate": 8,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": 0,
+        "ack": "accepted",
+        "observedRate": null,
+        "failure": "stopped",
+        "timeSource": "container"
+      }
+    }
+  ],
+  "unhandledRejections": [],
+  "progress": [
+    {
+      "value": 1,
+      "min": 0,
+      "max": 3599
+    }
+  ],
+  "controls": [
+    {
+      "label": "暂停",
+      "disabled": false,
+      "pressed": "true"
+    },
+    {
+      "label": "快进10秒",
+      "disabled": false,
+      "pressed": null
+    },
+    {
+      "label": "开启声音",
+      "disabled": false,
+      "pressed": "false"
+    },
+    {
+      "label": "选择倍速",
+      "disabled": false,
+      "pressed": "false"
+    },
+    {
+      "label": "截图",
+      "disabled": false,
+      "pressed": null
+    },
+    {
+      "label": "横屏查看",
+      "disabled": false,
+      "pressed": "false"
+    },
+    {
+      "label": "全屏",
+      "disabled": false,
+      "pressed": "false"
+    }
+  ]
+}

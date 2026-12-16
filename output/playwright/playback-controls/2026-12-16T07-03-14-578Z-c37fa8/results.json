@@ -1,0 +1,270 @@
+{
+  "source": "synthetic decoded frames; actual React + SDK + local HTTP/WS; no device validation",
+  "faultInjection": null,
+  "results": [
+    {
+      "name": "Beijing calendar offset progress aligns with actual frame Unix / 1440",
+      "status": "failed",
+      "error": "page.waitForFunction: Timeout 12000ms exceeded.\n    at open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:65:14)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:358:17\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:357:5",
+      "ms": 12524
+    },
+    {
+      "name": "Beijing calendar offset progress aligns with actual frame Unix / 390",
+      "status": "failed",
+      "error": "page.waitForFunction: Timeout 12000ms exceeded.\n    at open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:65:14)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:358:17\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:357:5",
+      "ms": 12154
+    },
+    {
+      "name": "Beijing calendar offset pause resume twice uses the last actual picture",
+      "status": "failed",
+      "error": "page.waitForFunction: Timeout 12000ms exceeded.\n    at open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:65:14)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:368:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:367:3",
+      "ms": 12147
+    },
+    {
+      "name": "Beijing calendar offset forward twice starts ten seconds after the actual picture",
+      "status": "failed",
+      "error": "page.waitForFunction: Timeout 12000ms exceeded.\n    at open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:65:14)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:390:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:389:3",
+      "ms": 12114
+    },
+    {
+      "name": "Beijing calendar offset seek and restore normal speed retain the global window",
+      "status": "failed",
+      "error": "page.waitForFunction: Timeout 12000ms exceeded.\n    at open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:65:14)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:409:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:408:3",
+      "ms": 12126
+    },
+    {
+      "name": "Beijing calendar offset before the window clamps progress to zero",
+      "status": "failed",
+      "error": "page.waitForFunction: Timeout 12000ms exceeded.\n    at open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:65:14)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:425:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:424:3",
+      "ms": 12117
+    },
+    {
+      "name": "Beijing calendar offset beyond the window clamps progress and stops playback",
+      "status": "failed",
+      "error": "page.waitForFunction: Timeout 12000ms exceeded.\n    at open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:65:14)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:435:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:434:3",
+      "ms": 12149
+    },
+    {
+      "name": "Beijing calendar offset without recorded metadata keeps relative fallback",
+      "status": "failed",
+      "error": "page.waitForFunction: Timeout 12000ms exceeded.\n    at open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:65:14)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:449:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:448:3",
+      "ms": 12108
+    },
+    {
+      "name": "live hides playback actions",
+      "status": "failed",
+      "error": "page.waitForFunction: Timeout 12000ms exceeded.\n    at open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:65:14)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:461:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:460:3",
+      "ms": 12125
+    },
+    {
+      "name": "8x real SDK rate / return 1x / sound / cancel",
+      "status": "failed",
+      "error": "page.waitForFunction: Timeout 12000ms exceeded.\n    at open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:65:14)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:467:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:466:3",
+      "ms": 12129
+    },
+    {
+      "name": "JSON speed contract after version=0.2 metadata / desktop",
+      "status": "failed",
+      "error": "page.waitForFunction: Timeout 12000ms exceeded.\n    at open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:65:14)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:493:17\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:492:5",
+      "ms": 12133
+    },
+    {
+      "name": "JSON speed contract after version=0.2 metadata / mobile",
+      "status": "failed",
+      "error": "page.waitForFunction: Target page, context or browser has been closed\n    at open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:65:14)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:493:17\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:492:5",
+      "ms": 8682
+    },
+    {
+      "name": "JSON speed contract after version=0.1 metadata / desktop",
+      "status": "failed",
+      "error": "browserContext.newPage: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /Applications/Google Chrome.app/Contents/MacOS/Google Chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/bf/ks9xwk691jb0c_g4m6q49wy80000gn/T/playwright_chromiumdev_profile-3i8Vag --remote-debugging-pipe --no-startup-window\n<launched> pid=48565\n[pid=48565][err] Trying to load the allocator multiple times. This is *not* supported.\n[pid=48565][err] [48605:7524589:1216/150319.343377:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150319.343615:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150319.345181:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150319.345230:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150319.345321:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150319.345362:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150319.443007:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150319.443099:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150331.566633:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150331.566674:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150331.567105:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150331.567155:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150331.567238:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150331.567262:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150331.664211:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150331.664266:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150343.772463:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150343.772525:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150343.776945:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150343.777001:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150343.777133:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150343.777159:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150343.852079:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150343.852129:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150355.937875:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150355.937930:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150355.938265:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150355.938307:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150355.938398:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150355.938435:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150356.014834:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150356.014907:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150408.122602:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150408.122703:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150408.122878:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150408.122917:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150408.124703:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150408.124756:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150408.199983:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150408.200044:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150420.296325:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150420.296382:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150420.296740:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150420.296766:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150420.296854:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150420.296876:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150420.370816:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150420.370864:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150432.496519:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150432.496584:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150432.497066:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150432.497110:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150432.498697:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150432.498753:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150432.568807:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150432.568879:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150444.643202:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150444.643266:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150444.643610:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150444.643649:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150444.643737:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150444.643778:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150444.716101:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150444.716159:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150456.819656:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150456.819722:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150456.820090:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150456.820134:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150456.821668:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150456.821723:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150456.895080:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150456.895143:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150509.010412:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150509.010472:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150509.010864:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150509.010915:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150509.011005:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150509.011043:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150509.100316:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150509.100386:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48565:7524386:1216/150521.216965:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:188] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=48565][err] [48605:7524589:1216/150521.225178:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150521.225239:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150521.225868:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150521.225913:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150521.227014:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150521.227058:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150521.297361:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150521.297416:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150533.387837:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150533.387887:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150533.388400:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150533.388433:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150533.389932:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150533.389965:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524589:1216/150533.463109:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565][err] [48605:7524649:1216/150533.463162:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=48565] <gracefully close start>\n    at open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:31:30)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:493:17\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:492:5",
+      "ms": 23
+    },
+    {
+      "name": "JSON speed contract after version=0.1 metadata / mobile",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:493:17\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:492:5",
+      "ms": 1
+    },
+    {
+      "name": "audio intent survives normal pause/resume seek forward and accelerated resume",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:561:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:560:3",
+      "ms": 0
+    },
+    {
+      "name": "prepared no-op seek closes unused audio context without signing a session",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:644:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:642:45",
+      "ms": 0
+    },
+    {
+      "name": "prepared no-op forward closes unused audio context without signing a session",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:644:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:642:45",
+      "ms": 0
+    },
+    {
+      "name": "prepared unlock rejection mutes active and adopted players consistently",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:675:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:674:3",
+      "ms": 1
+    },
+    {
+      "name": "speed sound button is disabled and returns to the original sound intent at 1x",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:710:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:709:3",
+      "ms": 0
+    },
+    {
+      "name": "cursor follows presented PTS and freezes without frames",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:726:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:725:3",
+      "ms": 0
+    },
+    {
+      "name": "forward 10 seconds re-signs from rendered position",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:739:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:738:3",
+      "ms": 0
+    },
+    {
+      "name": "pause 30 seconds stops socket; resume re-signs and restores rate",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:750:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:749:3",
+      "ms": 0
+    },
+    {
+      "name": "paused seek / forward / rate do not create session until resume",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:770:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:769:3",
+      "ms": 0
+    },
+    {
+      "name": "late session response cannot replace newer selection",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:788:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:787:3",
+      "ms": 0
+    },
+    {
+      "name": "seek commits once across pointerup and blur; focus and arrow keep following PTS",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:799:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:798:3",
+      "ms": 1
+    },
+    {
+      "name": "resume API failure lets next play immediately request a fresh session",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:816:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:815:3",
+      "ms": 0
+    },
+    {
+      "name": "old pending speed rejection and old rendered frame cannot replace a newer range",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:826:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:825:3",
+      "ms": 0
+    },
+    {
+      "name": "pending 8x restore 1x re-signs once without delayed React reconnect",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:849:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:848:3",
+      "ms": 0
+    },
+    {
+      "name": "paused normal restore creates no unused audio player; resume restores 1x and sound",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:875:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:874:3",
+      "ms": 0
+    },
+    {
+      "name": "standalone component restores 1x on the same socket / verified 8x",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:917:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:916:40",
+      "ms": 0
+    },
+    {
+      "name": "standalone component restores 1x on the same socket / pending 8x",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:917:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:916:40",
+      "ms": 1
+    },
+    {
+      "name": "unsequenced ACK during pending restore rebuilds normal session without stale failure",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:939:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:938:3",
+      "ms": 0
+    },
+    {
+      "name": "retimed container resolves unconfirmed after 6s with real 8x frames and restores 1x",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:957:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:956:3",
+      "ms": 0
+    },
+    {
+      "name": "recorded frame metadata drives source PTS and slider through 8 to 1 and pause resume",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:995:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:994:3",
+      "ms": 1
+    },
+    {
+      "name": "recorded second precision retains pictures with repeated metadata timestamps",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1037:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1036:3",
+      "ms": 0
+    },
+    {
+      "name": "recorded 1.18x observations cannot reset real 8x pictures or re-sign the session",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1058:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1057:3",
+      "ms": 0
+    },
+    {
+      "name": "accepted but ignored 8x speed stays observable and can be restored manually",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1096:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1095:27",
+      "ms": 0
+    },
+    {
+      "name": "previously verified 8x becomes unconfirmed without copying stale verified8",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1143:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1142:3",
+      "ms": 0
+    },
+    {
+      "name": "rejectNextSpeed: recover with fresh normal session",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1193:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1192:46",
+      "ms": 0
+    },
+    {
+      "name": "new callback identities do not rebuild SDK player",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1234:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1233:3",
+      "ms": 0
+    },
+    {
+      "name": "layout 1440x900 / panel / landscape / fullscreen",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1245:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1244:84",
+      "ms": 0
+    },
+    {
+      "name": "layout 390x844 / panel / landscape / fullscreen",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1245:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1244:84",
+      "ms": 0
+    },
+    {
+      "name": "layout 320x740 / panel / landscape / fullscreen",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1245:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1244:84",
+      "ms": 0
+    },
+    {
+      "name": "layout 844x390 / panel / landscape / fullscreen",
+      "status": "failed",
+      "error": "browser.newContext: Target page, context or browser has been closed\n    at async open (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:30:35)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1245:15\n    at async check (/Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:295:9)\n    at async file:///Users/sylar/erzhuang-project/frontend/src/playback-controls.browser.mjs:1244:84",
+      "ms": 0
+    }
+  ]
+}

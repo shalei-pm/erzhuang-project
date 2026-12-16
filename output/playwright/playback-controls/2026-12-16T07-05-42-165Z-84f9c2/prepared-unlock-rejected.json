@@ -1,0 +1,226 @@
+{
+  "players": [
+    {
+      "id": 1,
+      "hasPlayed": true,
+      "stopCount": 1,
+      "monitor": false,
+      "audioGestureListener": false,
+      "socket": false,
+      "audioContexts": [],
+      "running": false,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=a0ff0abe-73ab-4c7c-a3ac-1d2caec12519&id=1",
+      "time": null,
+      "pts": null,
+      "volume": 0,
+      "mutedBySpeed": false,
+      "pendingRate": null,
+      "renders": 3,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      },
+      "sourcePTS": 122277,
+      "containerPTS": 122277,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 1,
+      "sourceFrame": 3,
+      "presentedAt": 255.19999998807907,
+      "repeatedRecordedFrames": 0,
+      "worklet": false,
+      "audioPackets": 0,
+      "audioSignal": null,
+      "audioGestureReady": false,
+      "audioPreparations": []
+    },
+    {
+      "id": 2,
+      "hasPlayed": true,
+      "stopCount": 1,
+      "monitor": false,
+      "audioGestureListener": false,
+      "socket": false,
+      "audioContexts": [
+        {
+          "state": "closed",
+          "time": 0.042666666666666665
+        }
+      ],
+      "running": false,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=a0ff0abe-73ab-4c7c-a3ac-1d2caec12519&id=2",
+      "time": null,
+      "pts": null,
+      "volume": 80,
+      "mutedBySpeed": false,
+      "pendingRate": null,
+      "renders": 9,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      },
+      "sourcePTS": 368224,
+      "containerPTS": 368224,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 1,
+      "sourceFrame": 9,
+      "presentedAt": 721.6000000238419,
+      "playbackCallback": {
+        "elapsedSeconds": 0.326558,
+        "recordedUnixSeconds": null
+      },
+      "repeatedRecordedFrames": 0,
+      "worklet": false,
+      "audioPackets": 2,
+      "audioSignal": null,
+      "audioGestureReady": false,
+      "audioPreparations": [
+        {
+          "gesture": true,
+          "at": 648.6000000238419,
+          "injectedFailure": false,
+          "state": "resolved"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "hasPlayed": false,
+      "stopCount": 0,
+      "monitor": true,
+      "audioGestureListener": false,
+      "socket": false,
+      "audioContexts": [
+        {
+          "state": "running",
+          "time": 0.10133333333333333
+        }
+      ],
+      "running": false,
+      "url": null,
+      "time": null,
+      "pts": null,
+      "volume": 0,
+      "gain": 0,
+      "mutedBySpeed": false,
+      "pendingRate": null,
+      "renders": 0,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      },
+      "repeatedRecordedFrames": 0,
+      "audioState": "running",
+      "audioTime": 0.10133333333333333,
+      "worklet": true,
+      "audioPackets": 0,
+      "audioSignal": {
+        "peak": 0,
+        "rms": 0
+      },
+      "audioGestureReady": true,
+      "audioPreparations": [
+        {
+          "gesture": true,
+          "at": 753,
+          "injectedFailure": true,
+          "state": "rejected"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "play",
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=a0ff0abe-73ab-4c7c-a3ac-1d2caec12519&id=1",
+      "at": 129.4000000357628
+    },
+    {
+      "type": "stop",
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=a0ff0abe-73ab-4c7c-a3ac-1d2caec12519&id=1",
+      "mediaTime": null,
+      "recordedUnixSeconds": null,
+      "at": 298
+    },
+    {
+      "type": "play",
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=a0ff0abe-73ab-4c7c-a3ac-1d2caec12519&id=2",
+      "at": 348.19999998807907
+    },
+    {
+      "type": "stop",
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=a0ff0abe-73ab-4c7c-a3ac-1d2caec12519&id=2",
+      "mediaTime": 0.326558,
+      "recordedUnixSeconds": null,
+      "at": 756.8000000119209
+    }
+  ],
+  "speedRequests": [],
+  "unhandledRejections": [],
+  "progress": [
+    {
+      "value": 180,
+      "min": 0,
+      "max": 3599
+    }
+  ],
+  "controls": [
+    {
+      "label": "播放",
+      "disabled": true,
+      "pressed": "false"
+    },
+    {
+      "label": "快进10秒",
+      "disabled": true,
+      "pressed": null
+    },
+    {
+      "label": "开启声音",
+      "disabled": true,
+      "pressed": "false"
+    },
+    {
+      "label": "选择倍速",
+      "disabled": true,
+      "pressed": "false"
+    },
+    {
+      "label": "截图",
+      "disabled": true,
+      "pressed": null
+    },
+    {
+      "label": "横屏查看",
+      "disabled": false,
+      "pressed": "false"
+    },
+    {
+      "label": "全屏",
+      "disabled": false,
+      "pressed": "false"
+    }
+  ]
+}

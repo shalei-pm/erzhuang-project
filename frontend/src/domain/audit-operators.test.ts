@@ -36,6 +36,11 @@ describe("buildOperatorNameCandidates", () => {
     expect(candidates.map((candidate) => candidate.key)).toEqual(["name:海棠（周伟）", "email:zhaowenhua@soyoung.com"]);
   });
 
+  it("keeps a name-only historical record even if a managed account has the same name", () => {
+    const actors = [{ userId: null, actorDisplayName: users[0].displayName, userEmail: "" }];
+    expect(buildOperatorNameCandidates(actors, users).map(entry => entry.key)).toEqual(["name:悟空（金星）"]);
+  });
+
   it("skips actors already covered by managed users via id or email", () => {
     const actors = [
       { userId: 1, actorDisplayName: "悟空（金星）", userEmail: "jinxing@soyoung.com" },

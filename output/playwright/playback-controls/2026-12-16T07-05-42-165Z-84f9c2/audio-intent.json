@@ -1,0 +1,641 @@
+[
+  {
+    "phase": "initial sound: before settling",
+    "sdk": {
+      "id": 2,
+      "hasPlayed": true,
+      "stopCount": 0,
+      "monitor": true,
+      "audioGestureListener": true,
+      "socket": true,
+      "audioContexts": [
+        {
+          "state": "running",
+          "time": 0.005333333333333333
+        }
+      ],
+      "running": true,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=85ebef43-ef00-4218-b08a-e8805e7133d7&id=2",
+      "time": 0.246211,
+      "pts": 286682,
+      "volume": 80,
+      "gain": 0,
+      "mutedBySpeed": false,
+      "pendingRate": null,
+      "renders": 7,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      },
+      "sourcePTS": 286682,
+      "containerPTS": 286682,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 1,
+      "sourceFrame": 7,
+      "presentedAt": 650,
+      "playbackCallback": {
+        "elapsedSeconds": 0.246211,
+        "recordedUnixSeconds": null
+      },
+      "repeatedRecordedFrames": 0,
+      "audioState": "running",
+      "audioTime": 0.005333333333333333,
+      "worklet": true,
+      "audioPackets": 0,
+      "audioSignal": {
+        "peak": 0,
+        "rms": 0
+      },
+      "audioGestureReady": true,
+      "audioPreparations": [
+        {
+          "gesture": true,
+          "at": 657.6999999880791,
+          "injectedFailure": false,
+          "state": "resolved"
+        }
+      ]
+    }
+  },
+  {
+    "phase": "initial sound",
+    "sdk": {
+      "id": 2,
+      "hasPlayed": true,
+      "stopCount": 0,
+      "monitor": true,
+      "audioGestureListener": true,
+      "socket": true,
+      "audioContexts": [
+        {
+          "state": "running",
+          "time": 0.096
+        }
+      ],
+      "running": true,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=85ebef43-ef00-4218-b08a-e8805e7133d7&id=2",
+      "time": 0.408406,
+      "pts": 448877,
+      "volume": 80,
+      "gain": 0.800000011920929,
+      "mutedBySpeed": false,
+      "pendingRate": null,
+      "renders": 11,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      },
+      "sourcePTS": 448877,
+      "containerPTS": 448877,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 1,
+      "sourceFrame": 11,
+      "presentedAt": 811.3999999761581,
+      "playbackCallback": {
+        "elapsedSeconds": 0.408406,
+        "recordedUnixSeconds": null
+      },
+      "repeatedRecordedFrames": 0,
+      "audioState": "running",
+      "audioTime": 0.096,
+      "worklet": true,
+      "audioPackets": 4,
+      "audioSignal": {
+        "peak": 0.49201011657714844,
+        "rms": 0.3429727349801184
+      },
+      "audioGestureReady": true,
+      "audioPreparations": [
+        {
+          "gesture": true,
+          "at": 657.6999999880791,
+          "injectedFailure": false,
+          "state": "resolved"
+        }
+      ]
+    }
+  },
+  {
+    "phase": "normal pause/resume: before settling"
+  },
+  {
+    "phase": "normal pause/resume",
+    "sdk": {
+      "id": 3,
+      "hasPlayed": true,
+      "stopCount": 0,
+      "monitor": true,
+      "audioGestureListener": true,
+      "socket": true,
+      "audioContexts": [
+        {
+          "state": "running",
+          "time": 0.32
+        }
+      ],
+      "running": true,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=85ebef43-ef00-4218-b08a-e8805e7133d7&id=3",
+      "time": 0.28596,
+      "pts": 327568,
+      "volume": 80,
+      "gain": 0.800000011920929,
+      "mutedBySpeed": false,
+      "pendingRate": null,
+      "renders": 8,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      },
+      "sourcePTS": 327568,
+      "containerPTS": 327568,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 1,
+      "sourceFrame": 8,
+      "presentedAt": 1239.5999999642372,
+      "playbackCallback": {
+        "elapsedSeconds": 0.28596,
+        "recordedUnixSeconds": null
+      },
+      "repeatedRecordedFrames": 0,
+      "audioState": "running",
+      "audioTime": 0.32,
+      "worklet": true,
+      "audioPackets": 8,
+      "audioSignal": {
+        "peak": 0.49201011657714844,
+        "rms": 0.3414170438008876
+      },
+      "audioGestureReady": true,
+      "audioPreparations": [
+        {
+          "gesture": true,
+          "at": 887.0999999642372,
+          "injectedFailure": false,
+          "state": "resolved"
+        }
+      ]
+    }
+  },
+  {
+    "phase": "normal seek: before settling"
+  },
+  {
+    "phase": "normal seek",
+    "sdk": {
+      "id": 4,
+      "hasPlayed": true,
+      "stopCount": 0,
+      "monitor": true,
+      "audioGestureListener": true,
+      "socket": true,
+      "audioContexts": [
+        {
+          "state": "running",
+          "time": 0.3253333333333333
+        }
+      ],
+      "running": true,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=85ebef43-ef00-4218-b08a-e8805e7133d7&id=4",
+      "time": 0.286564,
+      "pts": 327826,
+      "volume": 80,
+      "gain": 0.800000011920929,
+      "mutedBySpeed": false,
+      "pendingRate": null,
+      "renders": 8,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      },
+      "sourcePTS": 327826,
+      "containerPTS": 327826,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 1,
+      "sourceFrame": 8,
+      "presentedAt": 1622.199999988079,
+      "playbackCallback": {
+        "elapsedSeconds": 0.286564,
+        "recordedUnixSeconds": null
+      },
+      "repeatedRecordedFrames": 0,
+      "audioState": "running",
+      "audioTime": 0.3253333333333333,
+      "worklet": true,
+      "audioPackets": 8,
+      "audioSignal": {
+        "peak": 0.49201011657714844,
+        "rms": 0.3414170438008876
+      },
+      "audioGestureReady": true,
+      "audioPreparations": [
+        {
+          "gesture": true,
+          "at": 1272.199999988079,
+          "injectedFailure": false,
+          "state": "resolved"
+        }
+      ]
+    }
+  },
+  {
+    "phase": "normal forward: before settling"
+  },
+  {
+    "phase": "normal forward",
+    "sdk": {
+      "id": 5,
+      "hasPlayed": true,
+      "stopCount": 0,
+      "monitor": true,
+      "audioGestureListener": true,
+      "socket": true,
+      "audioContexts": [
+        {
+          "state": "running",
+          "time": 0.33066666666666666
+        }
+      ],
+      "running": true,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=85ebef43-ef00-4218-b08a-e8805e7133d7&id=5",
+      "time": 0.287586,
+      "pts": 327918,
+      "volume": 80,
+      "gain": 0.800000011920929,
+      "mutedBySpeed": false,
+      "pendingRate": null,
+      "renders": 8,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      },
+      "sourcePTS": 327918,
+      "containerPTS": 327918,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 1,
+      "sourceFrame": 8,
+      "presentedAt": 2027.199999988079,
+      "playbackCallback": {
+        "elapsedSeconds": 0.287586,
+        "recordedUnixSeconds": null
+      },
+      "repeatedRecordedFrames": 0,
+      "audioState": "running",
+      "audioTime": 0.33066666666666666,
+      "worklet": true,
+      "audioPackets": 8,
+      "audioSignal": {
+        "peak": 0.49201011657714844,
+        "rms": 0.3414170438008876
+      },
+      "audioGestureReady": true,
+      "audioPreparations": [
+        {
+          "gesture": true,
+          "at": 1670.800000011921,
+          "injectedFailure": false,
+          "state": "resolved"
+        }
+      ]
+    }
+  },
+  {
+    "phase": "8x output muted",
+    "sdk": {
+      "id": 5,
+      "hasPlayed": true,
+      "stopCount": 0,
+      "monitor": true,
+      "audioGestureListener": true,
+      "socket": true,
+      "audioContexts": [
+        {
+          "state": "running",
+          "time": 3.3386666666666667
+        }
+      ],
+      "running": true,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=85ebef43-ef00-4218-b08a-e8805e7133d7&id=5",
+      "time": 23.634503,
+      "pts": 23674835,
+      "volume": 0,
+      "gain": 0,
+      "mutedBySpeed": true,
+      "pendingRate": null,
+      "renders": 81,
+      "control": {
+        "phase": "verified",
+        "requestedRate": 8,
+        "verifiedRate": 8,
+        "protocol": "json",
+        "commandSequence": 0,
+        "ack": "accepted",
+        "observedRate": 7.997704405215043,
+        "failure": null,
+        "timeSource": "container",
+        "observations": [
+          {
+            "elapsedMs": 1559,
+            "wallMs": 1026,
+            "mediaMs": 8204,
+            "frames": 25,
+            "maxGapMs": 45,
+            "observedRate": 7.994731046672485
+          },
+          {
+            "elapsedMs": 2582,
+            "wallMs": 1024,
+            "mediaMs": 8187,
+            "frames": 25,
+            "maxGapMs": 42,
+            "observedRate": 7.997704405215043
+          }
+        ]
+      },
+      "sourcePTS": 23674835,
+      "containerPTS": 23674835,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 8,
+      "sourceFrame": 81,
+      "presentedAt": 5017.300000011921,
+      "playbackCallback": {
+        "elapsedSeconds": 23.634503,
+        "recordedUnixSeconds": null
+      },
+      "repeatedRecordedFrames": 0,
+      "audioState": "running",
+      "audioTime": 3.3386666666666667,
+      "worklet": true,
+      "audioPackets": 81,
+      "audioSignal": {
+        "peak": 0,
+        "rms": 0
+      },
+      "audioGestureReady": true,
+      "audioPreparations": [
+        {
+          "gesture": true,
+          "at": 1670.800000011921,
+          "injectedFailure": false,
+          "state": "resolved"
+        }
+      ]
+    }
+  },
+  {
+    "phase": "accelerated pause/resume",
+    "sdk": {
+      "id": 6,
+      "hasPlayed": true,
+      "stopCount": 0,
+      "monitor": true,
+      "audioGestureListener": true,
+      "socket": true,
+      "audioContexts": [
+        {
+          "state": "running",
+          "time": 2.624
+        }
+      ],
+      "running": true,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=85ebef43-ef00-4218-b08a-e8805e7133d7&id=6",
+      "time": 20.727329,
+      "pts": 20768757,
+      "volume": 0,
+      "gain": 0,
+      "mutedBySpeed": true,
+      "pendingRate": null,
+      "renders": 64,
+      "control": {
+        "phase": "verified",
+        "requestedRate": 8,
+        "verifiedRate": 8,
+        "protocol": "json",
+        "commandSequence": 0,
+        "ack": "accepted",
+        "observedRate": 8.00514349835388,
+        "failure": null,
+        "timeSource": "container",
+        "observations": [
+          {
+            "elapsedMs": 1565,
+            "wallMs": 1030,
+            "mediaMs": 8234,
+            "frames": 25,
+            "maxGapMs": 44,
+            "observedRate": 7.995347640225955
+          },
+          {
+            "elapsedMs": 2589,
+            "wallMs": 1024,
+            "mediaMs": 8200,
+            "frames": 25,
+            "maxGapMs": 43,
+            "observedRate": 8.00514349835388
+          }
+        ]
+      },
+      "sourcePTS": 20768757,
+      "containerPTS": 20768757,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 8,
+      "sourceFrame": 64,
+      "presentedAt": 8030.599999964237,
+      "playbackCallback": {
+        "elapsedSeconds": 20.727329,
+        "recordedUnixSeconds": null
+      },
+      "repeatedRecordedFrames": 0,
+      "audioState": "running",
+      "audioTime": 2.624,
+      "worklet": true,
+      "audioPackets": 64,
+      "audioSignal": {
+        "peak": 0,
+        "rms": 0
+      },
+      "audioGestureReady": true,
+      "audioPreparations": [
+        {
+          "gesture": true,
+          "at": 5370.399999976158,
+          "injectedFailure": false,
+          "state": "resolved"
+        }
+      ]
+    }
+  },
+  {
+    "phase": "return 1x restores pre-speed sound intent: before settling",
+    "sdk": {
+      "id": 7,
+      "hasPlayed": true,
+      "stopCount": 0,
+      "monitor": true,
+      "audioGestureListener": true,
+      "socket": true,
+      "audioContexts": [
+        {
+          "state": "running",
+          "time": 0.21866666666666668
+        }
+      ],
+      "running": true,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=85ebef43-ef00-4218-b08a-e8805e7133d7&id=7",
+      "time": 0.204411,
+      "pts": 245634,
+      "volume": 80,
+      "gain": 0.800000011920929,
+      "mutedBySpeed": false,
+      "pendingRate": null,
+      "renders": 6,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      },
+      "sourcePTS": 245634,
+      "containerPTS": 245634,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 1,
+      "sourceFrame": 6,
+      "presentedAt": 8343,
+      "playbackCallback": {
+        "elapsedSeconds": 0.204411,
+        "recordedUnixSeconds": null
+      },
+      "repeatedRecordedFrames": 0,
+      "audioState": "running",
+      "audioTime": 0.21866666666666668,
+      "worklet": true,
+      "audioPackets": 6,
+      "audioSignal": {
+        "peak": 0.49201011657714844,
+        "rms": 0.3410741828690958
+      },
+      "audioGestureReady": true,
+      "audioPreparations": [
+        {
+          "gesture": true,
+          "at": 8072.5,
+          "injectedFailure": false,
+          "state": "resolved"
+        }
+      ]
+    }
+  },
+  {
+    "phase": "return 1x restores pre-speed sound intent",
+    "sdk": {
+      "id": 7,
+      "hasPlayed": true,
+      "stopCount": 0,
+      "monitor": true,
+      "audioGestureListener": true,
+      "socket": true,
+      "audioContexts": [
+        {
+          "state": "running",
+          "time": 0.3253333333333333
+        }
+      ],
+      "running": true,
+      "url": "ws://127.0.0.1:65257/erzhuang-project/__fixture/stream?fixture=85ebef43-ef00-4218-b08a-e8805e7133d7&id=7",
+      "time": 0.327242,
+      "pts": 368465,
+      "volume": 80,
+      "gain": 0.800000011920929,
+      "mutedBySpeed": false,
+      "pendingRate": null,
+      "renders": 9,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      },
+      "sourcePTS": 368465,
+      "containerPTS": 368465,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 1,
+      "sourceFrame": 9,
+      "presentedAt": 8463.899999976158,
+      "playbackCallback": {
+        "elapsedSeconds": 0.327242,
+        "recordedUnixSeconds": null
+      },
+      "repeatedRecordedFrames": 0,
+      "audioState": "running",
+      "audioTime": 0.3253333333333333,
+      "worklet": true,
+      "audioPackets": 9,
+      "audioSignal": {
+        "peak": 0.49201011657714844,
+        "rms": 0.3401598882299809
+      },
+      "audioGestureReady": true,
+      "audioPreparations": [
+        {
+          "gesture": true,
+          "at": 8072.5,
+          "injectedFailure": false,
+          "state": "resolved"
+        }
+      ]
+    }
+  }
+]

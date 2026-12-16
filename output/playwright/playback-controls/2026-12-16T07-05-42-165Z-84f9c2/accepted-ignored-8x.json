@@ -1,0 +1,218 @@
+{
+  "diagnostic": {
+    "phase": "unconfirmed",
+    "requestedRate": 8,
+    "verifiedRate": 1,
+    "protocol": "json",
+    "commandSequence": 0,
+    "ack": "accepted",
+    "observedRate": 1.000049828075258,
+    "failure": null,
+    "timeSource": "recorded",
+    "observations": [
+      {
+        "elapsedMs": 2549,
+        "wallMs": 2014,
+        "mediaMs": 2013,
+        "frames": 49,
+        "maxGapMs": 49,
+        "observedRate": 0.9993546145003658
+      },
+      {
+        "elapsedMs": 4571,
+        "wallMs": 2021,
+        "mediaMs": 2023,
+        "frames": 48,
+        "maxGapMs": 175,
+        "observedRate": 1.000791530634145
+      },
+      {
+        "elapsedMs": 6578,
+        "wallMs": 2007,
+        "mediaMs": 2007,
+        "frames": 49,
+        "maxGapMs": 48,
+        "observedRate": 1.000049828075258
+      }
+    ]
+  },
+  "history": [
+    {
+      "phase": "sent",
+      "requestedRate": 8,
+      "verifiedRate": 1,
+      "protocol": "json",
+      "commandSequence": 0,
+      "ack": "none",
+      "observedRate": null,
+      "failure": null,
+      "timeSource": "recorded"
+    },
+    {
+      "phase": "sent",
+      "requestedRate": 8,
+      "verifiedRate": 1,
+      "protocol": "json",
+      "commandSequence": 0,
+      "ack": "accepted",
+      "observedRate": null,
+      "failure": null,
+      "timeSource": "recorded"
+    },
+    {
+      "phase": "verifying",
+      "requestedRate": 8,
+      "verifiedRate": 1,
+      "protocol": "json",
+      "commandSequence": 0,
+      "ack": "accepted",
+      "observedRate": 0.9993546145003658,
+      "failure": null,
+      "timeSource": "recorded",
+      "observations": [
+        {
+          "elapsedMs": 2549,
+          "wallMs": 2014,
+          "mediaMs": 2013,
+          "frames": 49,
+          "maxGapMs": 49,
+          "observedRate": 0.9993546145003658
+        }
+      ]
+    },
+    {
+      "phase": "verifying",
+      "requestedRate": 8,
+      "verifiedRate": 1,
+      "protocol": "json",
+      "commandSequence": 0,
+      "ack": "accepted",
+      "observedRate": 1.000791530634145,
+      "failure": null,
+      "timeSource": "recorded",
+      "observations": [
+        {
+          "elapsedMs": 2549,
+          "wallMs": 2014,
+          "mediaMs": 2013,
+          "frames": 49,
+          "maxGapMs": 49,
+          "observedRate": 0.9993546145003658
+        },
+        {
+          "elapsedMs": 4571,
+          "wallMs": 2021,
+          "mediaMs": 2023,
+          "frames": 48,
+          "maxGapMs": 175,
+          "observedRate": 1.000791530634145
+        }
+      ]
+    },
+    {
+      "phase": "unconfirmed",
+      "requestedRate": 8,
+      "verifiedRate": 1,
+      "protocol": "json",
+      "commandSequence": 0,
+      "ack": "accepted",
+      "observedRate": 1.000791530634145,
+      "failure": null,
+      "timeSource": "recorded",
+      "observations": [
+        {
+          "elapsedMs": 2549,
+          "wallMs": 2014,
+          "mediaMs": 2013,
+          "frames": 49,
+          "maxGapMs": 49,
+          "observedRate": 0.9993546145003658
+        },
+        {
+          "elapsedMs": 4571,
+          "wallMs": 2021,
+          "mediaMs": 2023,
+          "frames": 48,
+          "maxGapMs": 175,
+          "observedRate": 1.000791530634145
+        }
+      ]
+    },
+    {
+      "phase": "unconfirmed",
+      "requestedRate": 8,
+      "verifiedRate": 1,
+      "protocol": "json",
+      "commandSequence": 0,
+      "ack": "accepted",
+      "observedRate": 1.000049828075258,
+      "failure": null,
+      "timeSource": "recorded",
+      "observations": [
+        {
+          "elapsedMs": 2549,
+          "wallMs": 2014,
+          "mediaMs": 2013,
+          "frames": 49,
+          "maxGapMs": 49,
+          "observedRate": 0.9993546145003658
+        },
+        {
+          "elapsedMs": 4571,
+          "wallMs": 2021,
+          "mediaMs": 2023,
+          "frames": 48,
+          "maxGapMs": 175,
+          "observedRate": 1.000791530634145
+        },
+        {
+          "elapsedMs": 6578,
+          "wallMs": 2007,
+          "mediaMs": 2007,
+          "frames": 49,
+          "maxGapMs": 48,
+          "observedRate": 1.000049828075258
+        }
+      ]
+    }
+  ],
+  "report": {
+    "schema": 1,
+    "appVersion": "local-dev",
+    "phase": "unconfirmed",
+    "requestedRate": 8,
+    "verifiedRate": 1,
+    "protocol": "json",
+    "commandSequence": 0,
+    "ack": "accepted",
+    "observedRate": 1,
+    "timeSource": "recorded",
+    "failure": null,
+    "observations": [
+      {
+        "elapsedMs": 2549,
+        "wallMs": 2014,
+        "mediaMs": 2013,
+        "frames": 49,
+        "maxGapMs": 49,
+        "observedRate": 0.999
+      },
+      {
+        "elapsedMs": 4571,
+        "wallMs": 2021,
+        "mediaMs": 2023,
+        "frames": 48,
+        "maxGapMs": 175,
+        "observedRate": 1.001
+      },
+      {
+        "elapsedMs": 6578,
+        "wallMs": 2007,
+        "mediaMs": 2007,
+        "frames": 49,
+        "maxGapMs": 48,
+        "observedRate": 1
+      }
+    ]
+  }
+}

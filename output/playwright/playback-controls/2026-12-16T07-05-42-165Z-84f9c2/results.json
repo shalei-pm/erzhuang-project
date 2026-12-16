@@ -1,0 +1,226 @@
+{
+  "source": "synthetic decoded frames; actual React + SDK + local HTTP/WS; no device validation",
+  "faultInjection": null,
+  "results": [
+    {
+      "name": "Beijing calendar offset progress aligns with actual frame Unix / 1440",
+      "status": "passed",
+      "ms": 1680
+    },
+    {
+      "name": "Beijing calendar offset progress aligns with actual frame Unix / 390",
+      "status": "passed",
+      "ms": 1126
+    },
+    {
+      "name": "Beijing calendar offset pause resume twice uses the last actual picture",
+      "status": "passed",
+      "ms": 2682
+    },
+    {
+      "name": "Beijing calendar offset forward twice starts ten seconds after the actual picture",
+      "status": "passed",
+      "ms": 1789
+    },
+    {
+      "name": "Beijing calendar offset seek and restore normal speed retain the global window",
+      "status": "passed",
+      "ms": 6421
+    },
+    {
+      "name": "Beijing calendar offset before the window clamps progress to zero",
+      "status": "passed",
+      "ms": 976
+    },
+    {
+      "name": "Beijing calendar offset beyond the window clamps progress and stops playback",
+      "status": "passed",
+      "ms": 1143
+    },
+    {
+      "name": "Beijing calendar offset without recorded metadata keeps relative fallback",
+      "status": "passed",
+      "ms": 1055
+    },
+    {
+      "name": "live hides playback actions",
+      "status": "passed",
+      "ms": 277
+    },
+    {
+      "name": "8x real SDK rate / return 1x / sound / cancel",
+      "status": "passed",
+      "ms": 8451
+    },
+    {
+      "name": "JSON speed contract after version=0.2 metadata / desktop",
+      "status": "passed",
+      "ms": 8207
+    },
+    {
+      "name": "JSON speed contract after version=0.2 metadata / mobile",
+      "status": "passed",
+      "ms": 8150
+    },
+    {
+      "name": "JSON speed contract after version=0.1 metadata / desktop",
+      "status": "passed",
+      "ms": 8152
+    },
+    {
+      "name": "JSON speed contract after version=0.1 metadata / mobile",
+      "status": "passed",
+      "ms": 8161
+    },
+    {
+      "name": "audio intent survives normal pause/resume seek forward and accelerated resume",
+      "status": "passed",
+      "ms": 10635
+    },
+    {
+      "name": "prepared no-op seek closes unused audio context without signing a session",
+      "status": "passed",
+      "ms": 1239
+    },
+    {
+      "name": "prepared no-op forward closes unused audio context without signing a session",
+      "status": "passed",
+      "ms": 858
+    },
+    {
+      "name": "prepared unlock rejection mutes active and adopted players consistently",
+      "status": "passed",
+      "ms": 2270
+    },
+    {
+      "name": "speed sound button is disabled and returns to the original sound intent at 1x",
+      "status": "passed",
+      "ms": 4197
+    },
+    {
+      "name": "cursor follows presented PTS and freezes without frames",
+      "status": "passed",
+      "ms": 2077
+    },
+    {
+      "name": "forward 10 seconds re-signs from rendered position",
+      "status": "passed",
+      "ms": 998
+    },
+    {
+      "name": "pause 30 seconds stops socket; resume re-signs and restores rate",
+      "status": "passed",
+      "ms": 36521
+    },
+    {
+      "name": "paused seek / forward / rate do not create session until resume",
+      "status": "passed",
+      "ms": 3675
+    },
+    {
+      "name": "late session response cannot replace newer selection",
+      "status": "passed",
+      "ms": 1673
+    },
+    {
+      "name": "seek commits once across pointerup and blur; focus and arrow keep following PTS",
+      "status": "passed",
+      "ms": 4203
+    },
+    {
+      "name": "resume API failure lets next play immediately request a fresh session",
+      "status": "passed",
+      "ms": 1100
+    },
+    {
+      "name": "old pending speed rejection and old rendered frame cannot replace a newer range",
+      "status": "passed",
+      "ms": 4808
+    },
+    {
+      "name": "pending 8x restore 1x re-signs once without delayed React reconnect",
+      "status": "passed",
+      "ms": 11897
+    },
+    {
+      "name": "paused normal restore creates no unused audio player; resume restores 1x and sound",
+      "status": "passed",
+      "ms": 7491
+    },
+    {
+      "name": "standalone component restores 1x on the same socket / verified 8x",
+      "status": "passed",
+      "ms": 16697
+    },
+    {
+      "name": "standalone component restores 1x on the same socket / pending 8x",
+      "status": "passed",
+      "ms": 15166
+    },
+    {
+      "name": "unsequenced ACK during pending restore rebuilds normal session without stale failure",
+      "status": "passed",
+      "ms": 11836
+    },
+    {
+      "name": "retimed container resolves unconfirmed after 6s with real 8x frames and restores 1x",
+      "status": "passed",
+      "ms": 13269
+    },
+    {
+      "name": "recorded frame metadata drives source PTS and slider through 8 to 1 and pause resume",
+      "status": "passed",
+      "ms": 13667
+    },
+    {
+      "name": "recorded second precision retains pictures with repeated metadata timestamps",
+      "status": "passed",
+      "ms": 8549
+    },
+    {
+      "name": "recorded 1.18x observations cannot reset real 8x pictures or re-sign the session",
+      "status": "passed",
+      "ms": 34389
+    },
+    {
+      "name": "accepted but ignored 8x speed stays observable and can be restored manually",
+      "status": "passed",
+      "ms": 11581
+    },
+    {
+      "name": "previously verified 8x becomes unconfirmed without copying stale verified8",
+      "status": "passed",
+      "ms": 19668
+    },
+    {
+      "name": "rejectNextSpeed: recover with fresh normal session",
+      "status": "passed",
+      "ms": 1064
+    },
+    {
+      "name": "new callback identities do not rebuild SDK player",
+      "status": "passed",
+      "ms": 424
+    },
+    {
+      "name": "layout 1440x900 / panel / landscape / fullscreen",
+      "status": "passed",
+      "ms": 2161
+    },
+    {
+      "name": "layout 390x844 / panel / landscape / fullscreen",
+      "status": "passed",
+      "ms": 2043
+    },
+    {
+      "name": "layout 320x740 / panel / landscape / fullscreen",
+      "status": "passed",
+      "ms": 2064
+    },
+    {
+      "name": "layout 844x390 / panel / landscape / fullscreen",
+      "status": "passed",
+      "ms": 2245
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": "0.1",
+  "observations": [
+    {
+      "rate": 8,
+      "before": {
+        "at": 3674,
+        "time": 23.897828,
+        "pts": 23937990,
+        "cursor": 23,
+        "renders": 80,
+        "opaque": 12960,
+        "varied": 8581,
+        "paintedSourceMs": 23937,
+        "paintedRecordedUnixMs": 1794794423937,
+        "playbackCallback": {
+          "elapsedSeconds": 23.897828,
+          "recordedUnixSeconds": null
+        },
+        "sourcePTS": 23937990,
+        "containerPTS": 23937990,
+        "recordedPTS": null,
+        "recordedUnixSeconds": null,
+        "sourceRate": 8,
+        "sourceFrame": 80,
+        "presentedAt": 3655.600000023842,
+        "control": {
+          "phase": "verified",
+          "requestedRate": 8,
+          "verifiedRate": 8,
+          "protocol": "json",
+          "commandSequence": 0,
+          "ack": "accepted",
+          "observedRate": 8.000685546875,
+          "failure": null,
+          "timeSource": "container",
+          "observations": [
+            {
+              "elapsedMs": 1541,
+              "wallMs": 1027,
+              "mediaMs": 8218,
+              "frames": 25,
+              "maxGapMs": 46,
+              "observedRate": 7.999258249688155
+            },
+            {
+              "elapsedMs": 2565,
+              "wallMs": 1024,
+              "mediaMs": 8193,
+              "frames": 25,
+              "maxGapMs": 45,
+              "observedRate": 8.000685546875
+            }
+          ]
+        }
+      },
+      "after": {
+        "at": 5683.600000023842,
+        "time": 39.992843,
+        "pts": 40033005,
+        "cursor": 39,
+        "renders": 129,
+        "opaque": 12960,
+        "varied": 8581,
+        "paintedSourceMs": 40033,
+        "paintedRecordedUnixMs": 1794794440033,
+        "playbackCallback": {
+          "elapsedSeconds": 39.992843,
+          "recordedUnixSeconds": null
+        },
+        "sourcePTS": 40033005,
+        "containerPTS": 40033005,
+        "recordedPTS": null,
+        "recordedUnixSeconds": null,
+        "sourceRate": 8,
+        "sourceFrame": 129,
+        "presentedAt": 5668.100000023842,
+        "control": {
+          "phase": "verified",
+          "requestedRate": 8,
+          "verifiedRate": 8,
+          "protocol": "json",
+          "commandSequence": 0,
+          "ack": "accepted",
+          "observedRate": 7.998941989673652,
+          "failure": null,
+          "timeSource": "container",
+          "observations": [
+            {
+              "elapsedMs": 1541,
+              "wallMs": 1027,
+              "mediaMs": 8218,
+              "frames": 25,
+              "maxGapMs": 46,
+              "observedRate": 7.999258249688155
+            },
+            {
+              "elapsedMs": 2565,
+              "wallMs": 1024,
+              "mediaMs": 8193,
+              "frames": 25,
+              "maxGapMs": 45,
+              "observedRate": 8.000685546875
+            },
+            {
+              "elapsedMs": 3590,
+              "wallMs": 1025,
+              "mediaMs": 8204,
+              "frames": 25,
+              "maxGapMs": 43,
+              "observedRate": 8.00222980891084
+            },
+            {
+              "elapsedMs": 4618,
+              "wallMs": 1027,
+              "mediaMs": 8218,
+              "frames": 25,
+              "maxGapMs": 44,
+              "observedRate": 7.998941989673652
+            }
+          ]
+        }
+      },
+      "mediaRate": 8.009063992739376,
+      "sliderRate": 7.9617834393959885
+    },
+    {
+      "rate": 1,
+      "before": {
+        "at": 6022.899999976158,
+        "time": 0.204873,
+        "pts": 245339,
+        "cursor": 40,
+        "renders": 6,
+        "opaque": 12960,
+        "varied": 8581,
+        "paintedSourceMs": 245,
+        "paintedRecordedUnixMs": 1794794440245,
+        "playbackCallback": {
+          "elapsedSeconds": 0.204873,
+          "recordedUnixSeconds": null
+        },
+        "sourcePTS": 245339,
+        "containerPTS": 245339,
+        "recordedPTS": null,
+        "recordedUnixSeconds": null,
+        "sourceRate": 1,
+        "sourceFrame": 6,
+        "presentedAt": 5987.800000011921,
+        "control": {
+          "phase": "idle",
+          "requestedRate": 1,
+          "verifiedRate": 1,
+          "protocol": "json",
+          "commandSequence": null,
+          "ack": "none",
+          "observedRate": null,
+          "failure": null,
+          "timeSource": "container"
+        }
+      },
+      "after": {
+        "at": 8028.800000011921,
+        "time": 2.211073,
+        "pts": 2251539,
+        "cursor": 42,
+        "renders": 55,
+        "opaque": 12960,
+        "varied": 8581,
+        "paintedSourceMs": 2251,
+        "paintedRecordedUnixMs": 1794794442251,
+        "playbackCallback": {
+          "elapsedSeconds": 2.211073,
+          "recordedUnixSeconds": null
+        },
+        "sourcePTS": 2251539,
+        "containerPTS": 2251539,
+        "recordedPTS": null,
+        "recordedUnixSeconds": null,
+        "sourceRate": 1,
+        "sourceFrame": 55,
+        "presentedAt": 7991.800000011921,
+        "control": {
+          "phase": "idle",
+          "requestedRate": 1,
+          "verifiedRate": 1,
+          "protocol": "json",
+          "commandSequence": null,
+          "ack": "none",
+          "observedRate": null,
+          "failure": null,
+          "timeSource": "container"
+        }
+      },
+      "mediaRate": 1.0001495587837037,
+      "sliderRate": 0.9970586768853593
+    }
+  ]
+}

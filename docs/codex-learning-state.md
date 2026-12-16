@@ -1,5 +1,29 @@
 # Codex Learning State
 
+## 2026-12-16 M0/M1 首轮验收（本机，未发布）
+
+**M0：代码基线已核对，运行基线待核实。** 远端直接查询确认 GitLab 正式 `0d5c58b6`、测试 `00d28bb2`、GitHub `main` `6c4e9852`。GitHub `codex/spa-home-operator-candidates-4.11.1` 对应测试提交，不是正式提交。`origin/main...gitlab/main` 两侧各有 42 和 9 个独有提交，不是可以直接快进的关系。本地业务代码与正式分支一致。当天匿名健康请求跳转 SSO 的记录不能替代登录验收。
+
+**M1：本地通过项**（业务代码 4.11.1；浏览器为独立无头 Chrome，使用合成数据，不连接真实视频和业务库）：
+
+- Go 定向复验 `cmd/server` 和 `internal/{app,resourceview,auditlog,nvrmonitor,h5monitor}`：311 个顶层用例通过，5 个 MySQL 会话集成用例跳过。撤销后旧版本保存被拒的 [SQL 脚本模拟测试](../internal/app/mysql_crm_monitor_scopes_test.go)通过，不是实际 MySQL 双连接竞争验证。
+- 前端权限、返回路径、首页导航、审计操作人、资源、NVR 和截图水印相关的 7 个测试文件 61 项通过（属于此前 385 项的子集）。[机构范围](../frontend/src/user-monitor-scope.browser.mjs)在 1440、1024、390 三种宽度验证候选、保留授权、撤销、失败与重试；[音频](../frontend/src/monitor-audio.browser.mjs)4/4、[回放](../frontend/src/playback-controls.browser.mjs)选测 18/18 通过，含快进、8 倍恢复、暂停续播、失败重试及四种布局。回放过滤条件：`^Beijing calendar offset|^live hides|^8x real SDK|^forward 10 seconds|^paused seek|^late session|^resume API failure|^layout `。
+- [会话脚本](../frontend/src/session-auth.browser.mjs)原版未通过：浏览器请求 HTTPS，与脚本预设 HTTP 不符，被本地拦截。临时副本将模拟入口改为 HTTPS，并在回跳用例注入状态前等待首页就绪，原断言不变，27/27 通过。仅证明该模拟条件下的表现，不是公司 SSO 验收。原脚本兼容性待处理（建议 P2）。
+
+**M1 发现 · 建议 P1，历史操作人检索漏项（未修复）**：用实际[操作日志组件](../frontend/src/components/AuditLogManagement.tsx)，模拟每页 20 条、无用户 ID/邮箱的同名目标记录，选“按姓名匹配”并查询。目标在第 1、1,200 条时展示两条；将后者放在第 1,201 条时只显示第一条，无报错。两次均只请求到第 60 页。影响的是前端历史姓名检索的查全性，不证明日志被删除或线上已发生漏查。修复验收应覆盖第 61 页、同名区分和类型组合筛选；不能静默显示不完整的结果。
+
+本机合成测试产物及两个临时脚本留在 `~/.local/share/erzhuang-backups/20261216-m01-1329/`，未加入仓库。下一步：运维提供两环境运行镜像、监控模式、回退依据、旧连接和冗余配置回执；经授权的登录态核实健康正文、门店读验和操作日志；补实体 iPhone Safari/微信播放、实际截图及隔离测试库并发撤销验证。未修改真实权限、配置或数据库。
+
+## 2026-12-16 产品范围调整（优先于下方历史建议）
+
+产品负责人确认 M0 项目基线与运行收尾、M1 核心业务链路验收。因业务调整，M2 数字孪生数据可信度专项和 M3 门店运营场景试点已取消，不再排期，不影响现有功能。验收状态见[当前计划](../work/current-plan.md)，范围确认不代表验收通过。
+
+## 2026-12-16 系统盘点（本地核查，未发布）
+
+- [系统盘点与下一阶段安排](project-review-2026-12-16.md)按正式分支业务代码区分现有能力、历史验收、待补证和建议试点。重新核对 GitLab 两分支与 GitHub 主分支，提交与下方归一化记录及当前计划一致。
+- “已确认”仅表示绑定完整；监控成功审计只到服务端签发会话；T+1 六项趋势中仅到院人次接入分组。本阶段重点复核授权撤销、实际出画和历史日志搜索范围。
+- 盘点时重跑 Go 全仓测试及前端 385 项测试通过，前端存在 React `act` 测试环境提示。本轮无登录态现场验收、业务改动或远端写入。
+
 ## 2026-12-16 主目录归一化（仅本机，未发布）
 
 - 固定主目录继续使用 `codex/workspace-4.11.1`；正式基线 `0d5c58b6`，测试基线 `00d28bb2`。均已向 GitLab 核对。版本和业务代码以正式分支为准。以 [当前计划](../work/current-plan.md) 区分待办与历史记录。

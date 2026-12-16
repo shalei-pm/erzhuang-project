@@ -1867,8 +1867,8 @@ const storeSpaceHttpAdapter = {
     return (response.stores ?? []).map(mapMonitorStoreScope);
   },
 
-  async listAuditLogs(startDate: string, endDate: string, userId = "", action = "", page = 1): Promise<AuditLogPage> {
-    const params = new URLSearchParams({ start_time: startDate, end_time: endDate, page: String(page), page_size: "20" });
+  async listAuditLogs(startDate: string, endDate: string, userId = "", action = "", page = 1, pageSize = 20): Promise<AuditLogPage> {
+    const params = new URLSearchParams({ start_time: startDate, end_time: endDate, page: String(page), page_size: String(pageSize) });
     if (userId) params.set("user_id", userId);
     if (action) params.set("action", action);
     return fetchAuditLogPage(params, page);
@@ -2237,11 +2237,11 @@ export const storeSpaceApi = {
     return storeSpaceHttpAdapter.listMonitorStoreScopeCandidates();
   },
 
-  async listAuditLogs(startDate: string, endDate: string, userId = "", action = "", page = 1): Promise<AuditLogPage> {
+  async listAuditLogs(startDate: string, endDate: string, userId = "", action = "", page = 1, pageSize = 20): Promise<AuditLogPage> {
     if (API_MODE === "mock") {
-      return { items: [], page, pageSize: 20, total: 0 };
+      return { items: [], page, pageSize, total: 0 };
     }
-    return storeSpaceHttpAdapter.listAuditLogs(startDate, endDate, userId, action, page);
+    return storeSpaceHttpAdapter.listAuditLogs(startDate, endDate, userId, action, page, pageSize);
   },
 
   async listStores(query: string, page: number, pageSize = PAGE_SIZE, cityFilter = "all"): Promise<StoreListResponse> {

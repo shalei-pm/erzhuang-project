@@ -179,6 +179,7 @@ select:focus {
 }
 
 .operator-select {
+  min-width: 0;
   position: relative;
   width: 100%;
 }
@@ -212,6 +213,7 @@ select:focus {
 }
 
 .operator-select-panel {
+  min-width: min(280px, calc(100vw - 80px));
   position: absolute;
   z-index: 40;
   top: calc(100% + 4px);
@@ -240,6 +242,7 @@ select:focus {
 }
 
 .operator-select-option {
+  overflow-wrap: anywhere;
   padding: 7px 10px;
   border-radius: 6px;
   font-size: 13px;
@@ -770,6 +773,7 @@ h1 {
 
 .audit-log-toolbar label,
 .audit-log-toolbar .audit-field {
+	min-width: 0;
 	display: grid;
 	flex: 0 1 190px;
 	gap: 6px;
@@ -779,12 +783,16 @@ h1 {
 }
 
 .audit-log-toolbar-actions {
+	flex-shrink: 0;
+	white-space: nowrap;
 	display: flex;
 	gap: 8px;
 	margin-left: auto;
 }
 
 .audit-log-table {
+	min-width: 900px;
+	overflow-wrap: anywhere;
 	width: 100%;
 	border-collapse: collapse;
 	table-layout: fixed;

@@ -1,0 +1,33 @@
+{
+  "at": 1319.699999988079,
+  "time": 0.244,
+  "pts": 1794823206285000,
+  "cursor": 6,
+  "renders": 7,
+  "opaque": 12960,
+  "varied": 8581,
+  "paintedSourceMs": 285,
+  "paintedRecordedUnixMs": 1794794406285,
+  "playbackCallback": {
+    "elapsedSeconds": 0.244,
+    "recordedUnixSeconds": 1794794406.285
+  },
+  "sourcePTS": 285963,
+  "containerPTS": 47756,
+  "recordedPTS": 1794823206285000,
+  "recordedUnixSeconds": 1794794406.285,
+  "sourceRate": 1,
+  "sourceFrame": 7,
+  "presentedAt": 1313.5999999642372,
+  "control": {
+    "phase": "idle",
+    "requestedRate": 1,
+    "verifiedRate": 1,
+    "protocol": "json",
+    "commandSequence": null,
+    "ack": "none",
+    "observedRate": null,
+    "failure": null,
+    "timeSource": "recorded"
+  }
+}

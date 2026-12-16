@@ -1,0 +1,240 @@
+{
+  "acceleratedSource": {
+    "before": {
+      "at": 7739,
+      "time": 1.219037,
+      "pts": 1225810,
+      "cursor": 1,
+      "renders": 179,
+      "opaque": 12960,
+      "varied": 8581,
+      "paintedSourceMs": 49266,
+      "paintedRecordedUnixMs": 1794794449266,
+      "playbackCallback": {
+        "elapsedSeconds": 1.219037,
+        "recordedUnixSeconds": null
+      },
+      "sourcePTS": 49266815,
+      "containerPTS": 1225810,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 8,
+      "sourceFrame": 179,
+      "presentedAt": 7699.800000011921,
+      "control": {
+        "phase": "unconfirmed",
+        "requestedRate": 8,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": 0,
+        "ack": "accepted",
+        "observedRate": 0.16712659336576074,
+        "failure": null,
+        "timeSource": "container",
+        "observations": [
+          {
+            "elapsedMs": 1563,
+            "wallMs": 1027,
+            "mediaMs": 171,
+            "frames": 25,
+            "maxGapMs": 43,
+            "observedRate": 0.16685906170336057
+          },
+          {
+            "elapsedMs": 2592,
+            "wallMs": 1029,
+            "mediaMs": 172,
+            "frames": 25,
+            "maxGapMs": 43,
+            "observedRate": 0.1667502673296275
+          },
+          {
+            "elapsedMs": 3613,
+            "wallMs": 1021,
+            "mediaMs": 171,
+            "frames": 25,
+            "maxGapMs": 43,
+            "observedRate": 0.16715027429271886
+          },
+          {
+            "elapsedMs": 4637,
+            "wallMs": 1025,
+            "mediaMs": 171,
+            "frames": 25,
+            "maxGapMs": 42,
+            "observedRate": 0.1669483751361278
+          },
+          {
+            "elapsedMs": 5665,
+            "wallMs": 1028,
+            "mediaMs": 172,
+            "frames": 25,
+            "maxGapMs": 43,
+            "observedRate": 0.16712659336576074
+          }
+        ]
+      }
+    },
+    "after": {
+      "at": 9748.300000011921,
+      "time": 1.554018,
+      "pts": 1560791,
+      "cursor": 1,
+      "renders": 228,
+      "opaque": 12960,
+      "varied": 8581,
+      "paintedSourceMs": 65313,
+      "paintedRecordedUnixMs": 1794794465313,
+      "playbackCallback": {
+        "elapsedSeconds": 1.554018,
+        "recordedUnixSeconds": null
+      },
+      "sourcePTS": 65313827,
+      "containerPTS": 1560791,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 8,
+      "sourceFrame": 228,
+      "presentedAt": 9706.699999988079,
+      "control": {
+        "phase": "unconfirmed",
+        "requestedRate": 8,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": 0,
+        "ack": "accepted",
+        "observedRate": 0.1671319274153997,
+        "failure": null,
+        "timeSource": "container",
+        "observations": [
+          {
+            "elapsedMs": 1563,
+            "wallMs": 1027,
+            "mediaMs": 171,
+            "frames": 25,
+            "maxGapMs": 43,
+            "observedRate": 0.16685906170336057
+          },
+          {
+            "elapsedMs": 2592,
+            "wallMs": 1029,
+            "mediaMs": 172,
+            "frames": 25,
+            "maxGapMs": 43,
+            "observedRate": 0.1667502673296275
+          },
+          {
+            "elapsedMs": 3613,
+            "wallMs": 1021,
+            "mediaMs": 171,
+            "frames": 25,
+            "maxGapMs": 43,
+            "observedRate": 0.16715027429271886
+          },
+          {
+            "elapsedMs": 4637,
+            "wallMs": 1025,
+            "mediaMs": 171,
+            "frames": 25,
+            "maxGapMs": 42,
+            "observedRate": 0.1669483751361278
+          },
+          {
+            "elapsedMs": 5665,
+            "wallMs": 1028,
+            "mediaMs": 172,
+            "frames": 25,
+            "maxGapMs": 43,
+            "observedRate": 0.16712659336576074
+          },
+          {
+            "elapsedMs": 6691,
+            "wallMs": 1026,
+            "mediaMs": 171,
+            "frames": 25,
+            "maxGapMs": 44,
+            "observedRate": 0.16702923976608186
+          },
+          {
+            "elapsedMs": 7711,
+            "wallMs": 1020,
+            "mediaMs": 170,
+            "frames": 25,
+            "maxGapMs": 44,
+            "observedRate": 0.1671319274153997
+          }
+        ]
+      }
+    },
+    "sourceRate": 7.986369382324589
+  },
+  "normalSource": {
+    "before": {
+      "at": 11119,
+      "time": 0.205309,
+      "pts": 212222,
+      "cursor": 1,
+      "renders": 31,
+      "opaque": 12960,
+      "varied": 8581,
+      "paintedSourceMs": 1270,
+      "paintedRecordedUnixMs": 1794794402270,
+      "playbackCallback": {
+        "elapsedSeconds": 0.205309,
+        "recordedUnixSeconds": null
+      },
+      "sourcePTS": 1270795,
+      "containerPTS": 212222,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 1,
+      "sourceFrame": 31,
+      "presentedAt": 11098.399999976158,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      }
+    },
+    "after": {
+      "at": 13129.5,
+      "time": 0.539499,
+      "pts": 546412,
+      "cursor": 1,
+      "renders": 80,
+      "opaque": 12960,
+      "varied": 8581,
+      "paintedSourceMs": 3271,
+      "paintedRecordedUnixMs": 1794794404271,
+      "playbackCallback": {
+        "elapsedSeconds": 0.539499,
+        "recordedUnixSeconds": null
+      },
+      "sourcePTS": 3271928,
+      "containerPTS": 546412,
+      "recordedPTS": null,
+      "recordedUnixSeconds": null,
+      "sourceRate": 1,
+      "sourceFrame": 80,
+      "presentedAt": 13100.5,
+      "control": {
+        "phase": "idle",
+        "requestedRate": 1,
+        "verifiedRate": 1,
+        "protocol": "json",
+        "commandSequence": null,
+        "ack": "none",
+        "observedRate": null,
+        "failure": null,
+        "timeSource": "container"
+      }
+    },
+    "sourceRate": 0.9953409599602089
+  }
+}
