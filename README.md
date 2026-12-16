@@ -2,24 +2,24 @@
 
 二壮项目最初是个人练习项目，用来学习 Codex 开发、Go 后端、GitHub、腾讯云 Lighthouse 部署和回滚。当前已经演进为新氧青春门店空间资源管理系统，并接入公司 GitLab + K8s 自动发布链路；二壮项目后续发布不再走韩国 Lighthouse。
 
-当前主业务目标：以门店为主体，统一维护设计图、业务区域、录像机、通道截图、AI 识别和 H5 监控查看能力，替代原多维表格维护门店/录像机/通道/区域关系的核心流程。
+当前主流程按门店只读核查空间与摄像头绑定，按授权查看监控、录像和数字孪生经营指标，并提供用户管理和操作审计。设计图标注、AI 通道识别和手工维护映射属于旧版流程，详见 [3.0 决策](docs/decisions.md)。
 
 ## 当前状态
 
-- 当前版本：`2.30.23`
+- 本地版本见 [VERSION](VERSION)，正式与测试代码基线、运行验收边界见 [当前计划](work/current-plan.md)。
 - 公司运行时：MySQL + OSS
 - 测试入口：`https://lite.sy.soyoung.com/erzhuang-project/`
 - 正式入口：`http://lite.soyoung.com/erzhuang-project`
 - 健康检查：`/erzhuang-project/health`
-- 当前健康检查应返回：
+- 健康检查成功时应返回（`degraded` 也可能返回 HTTP 200；SSO 302 不能证明服务健康）：
 
 ```json
-{"app":"erzhuang-project","status":"ok","version":"v2","database":"mysql","asset_store":"oss"}
+{"status":"ok"}
 ```
 
 重要口径：
 
-- 当前有效门店数按 54 家有 `external_org_id` 的门店计算。
+- 以下 54/55 家为历史迁移口径，不是当前门店总数。迁移范围为 54 家有 `external_org_id` 的门店。
 - 第 55 家空 `external_org_id` 门店“新氧青春诊所(长沙北辰荟店)”不迁移。
 - PostgreSQL/Supabase 已不是公司运行时回滚路径。旧数据源归档/删除需要产品、安全、运维和相关研发共同确认。
 - 历史上“发布到公司”一直发布到测试环境；2026-08-14 起项目准备切到公司正式环境，正式发布走 GitLab `main` 和正式 Wharf pipeline。`main` 提交会自动触发构建，构建成功后还需要在 Wharf 点部署并走审批。

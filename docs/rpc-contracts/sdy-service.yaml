@@ -1,0 +1,100 @@
+name: SdyService
+domain: digital-twin-live-metrics
+protocol: triple
+serialization: protobuf
+interface: com.soyoung.primecrm.SdyService
+source:
+  idl: proto/soyoung/primecrm/sdy.proto
+  package: com.soyoung.primecrm
+  go_package: github.com/shalei-pm/erzhuang-project/internal/digitaltwin/primecrm
+  generator:
+    protoc_gen_go: "v1.26.0-compatible"
+    protoc_gen_go_triple: "1.0.2"
+  generated_files:
+    - internal/digitaltwin/primecrm/sdy.pb.go
+    - internal/digitaltwin/primecrm/sdy_triple.pb.go
+discovery:
+  type: zookeeper
+  protocol: zookeeper
+  registry_mode: interface
+  environment_variable: APP_RUN_ENV
+  application_name: "${APP_NAME:-erzhuang-project}-serve"
+  environments:
+    local:
+      registry: 10.10.10.100:2181
+    test:
+      registry: 10.10.10.100:2181
+    pre:
+      registry: 172.16.16.60:2181
+    prod:
+      registry:
+        - register-center1.sy.soyoung.com:2181
+        - register-center2.sy.soyoung.com:2181
+        - register-center3.sy.soyoung.com:2181
+        - register-center4.sy.soyoung.com:2181
+        - register-center5.sy.soyoung.com:2181
+runtime:
+  client: dubbo-go
+  rpc_protocol: tri
+  registry_timeout: 3s
+  request_timeout: 5s
+  lazy_initialize: true
+  tls: false
+  mtls: false
+methods:
+  - name: GetQuickMedicalBeautyOverview
+    request:
+      tenant_id: int64
+      date: string
+    response:
+      expected_arrival_count: int64
+      arrived_count: int64
+      no_consult_count: int64
+      need_consult_count: int64
+      non_quick_medical_beauty_count: int64
+  - name: GetQuickMedicalBeautyDutyStaff
+    request:
+      tenant_id: int64
+      date: string
+    response:
+      consultant_count: int64
+      nurse_count: int64
+      doctor_count: int64
+  - name: GetQuickMedicalBeautyTrafficFlow
+    request:
+      tenant_id: int64
+      date: string
+    response:
+      reception_current_count: int64
+      consultation_current_count: int64
+      consultation_served_count: int64
+      waiting_count: int64
+      waiting_no_consult_count: int64
+      waiting_need_consult_count: int64
+      waiting_non_quick_medical_beauty_count: int64
+      treatment_current_count: int64
+      treatment_served_count: int64
+      treatment_served_no_consult_count: int64
+      treatment_served_need_consult_count: int64
+      treatment_served_non_quick_medical_beauty_count: int64
+      postoperative_care_count: int64
+adapter:
+  package: internal/digitaltwin/sdyrpc
+  contract: internal/digitaltwin.Provider
+  rules:
+    - Keep generated client code behind the adapter.
+    - Use tenant_id and date for all three calls.
+    - Run the three calls within one shared timeout.
+    - Return a controlled failure when any required call fails.
+    - Never replace an RPC failure with synthetic zero values.
+verification:
+  unit_tests:
+    - request fields map to tenant_id and date
+    - response fields map to the dashboard model
+    - client panic becomes a contextual error
+    - missing generated method is reported as an error
+  integration_requirements:
+    - test registry access
+    - test tenant ID
+    - expected response sample
+    - request ID or sanitized call log

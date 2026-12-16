@@ -1,0 +1,69 @@
+name: T1BI DataAPI
+domain: digital-twin-t1-bi
+protocol: hprose-tcp
+serialization: json-string-payload
+interface: dataApi
+source:
+  idl: null
+  documentation: internal/digitaltwin/t1bi/provider.go
+  version: project-adapter
+discovery:
+  type: fixed-address
+  environment_variable: T1_BI_DATA_API_SERVER
+  environments:
+    test:
+      address: tcp://java-data-api-server-test.java-bigdata:8081
+    prod:
+      address: tcp://java-data-api-server-prd.java-bigdata:8081
+  fallback_in_source: tcp://nlb-ad2s30sjzo92sisvei.cn-beijing.nlb.aliyuncsslb.com:8081
+runtime:
+  client: gitlab.sy.soyoung.com/go/hprose/rpc
+  timeout_environment_variable: T1_BI_TIMEOUT
+  default_timeout: 8s
+  tls: false
+  mtls: false
+request:
+  method_group: chain_dashboard
+  method_name: sha_all_customer_daily_metrics
+  platform_type: 4
+  payload:
+    tenant_id: int64
+    begin_day: yyyy-mm-dd
+    end_day: yyyy-mm-dd
+  user_base_info:
+    user_name: string
+    user_name_cn: string
+    mail: string
+response:
+  envelope:
+    code: int
+    msg: string
+    data: array
+  row_fields:
+    st_day: yyyy-mm-dd
+    visit_user_count: number|null
+    visit_no_consult: number|null
+    visit_need_consult: number|null
+    avg_in_store_minutes: number|null
+    avg_wait_minutes: number|null
+    upgrade_rate: number|null
+    avg_writeoff_income: number|null
+    avg_writeoff_service_points: number|null
+adapter:
+  package: internal/digitaltwin/t1bi
+  rules:
+    - Query the previous 30 completed calendar days by default.
+    - Preserve null as missing or undefined data; do not convert it to zero.
+    - Fill missing calendar dates with null metric values.
+    - Keep the external field mapping inside the adapter.
+verification:
+  unit_tests:
+    - request payload has the expected method group and method name
+    - numeric and quoted numeric values are parsed
+    - null values remain null
+    - provider errors include the dataApi context
+  integration_requirements:
+    - test address injected through T1_BI_DATA_API_SERVER
+    - test tenant ID
+    - date range with known data
+    - sanitized response sample

@@ -1,5 +1,12 @@
 # AGENTS.md
 
+## 先确认当前工作区（2026-12-16）
+
+- 本机固定主目录 `/Users/sylar/erzhuang-project`。先运行 `pwd -P`、`git status -sb`、`git worktree list`、`git log -1 --oneline`、`cat VERSION`，再看 [当前计划](work/current-plan.md) 和 [进度记录](docs/codex-learning-state.md)。分支名称里的版本、旧临时目录、历史记录都不能单独证明当前代码版本。
+- 正式代码参照 `gitlab/main`，测试参照 `gitlab/codex/containerize-single-image`。先用 `git ls-remote --heads gitlab main codex/containerize-single-image` 对比本地引用；有变化先 fetch、检查差异。无法访问时注明仅为缓存。GitHub `origin/main` 和本地 `main` 不一定与公司同步。不要在未核查时直接 pull、合并或覆盖旧工作区。
+- 本轮本地工作分支 `codex/workspace-4.11.1` 基于正式提交 `0d5c58b6`，不是发布分支。新任务先核对最新基线及本地独有改动，勿直接将整条工作分支同步到远端。若确需临时工作树，收尾时将提交、独有改动及验收记录交回主目录。
+- 公司测试与正式发布区分见 [发布手册](docs/deploy-runbook.md)；旧个人服务器流程仅为历史背景。远端提交不代表线上已部署。下方 pm 组红线始终优先；工作区整理不授权推送、发布、改配置或操作数据库。
+
 本项目最初是个人练习项目，用来学习 Codex 开发、Go 后端、GitHub 版本管理，以及腾讯云 Lighthouse 部署、验证和回滚流程。当前已经新增公司 GitLab + K8s 自动发布链路；后续涉及公司环境发布时，以公司 GitLab 分支流程为准。
 
 ## 用户背景
