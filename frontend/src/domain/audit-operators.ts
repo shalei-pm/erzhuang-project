@@ -14,7 +14,7 @@ export type OperatorNameCandidate = {
   email: string;
 };
 
-function actorKey(actor: AuditActorInput): string {
+export function actorKey(actor: AuditActorInput): string {
   const email = (actor.userEmail || "").trim().toLowerCase();
   if (email) return `email:${email}`;
   const name = (actor.actorDisplayName || "").trim();
@@ -22,18 +22,16 @@ function actorKey(actor: AuditActorInput): string {
 }
 
 // Historical audit rows may lack user_id; keep those operators searchable by name/email.
-// Such candidates filter by name instead of id and are marked as approximate matches.
+// A matching display name alone is not proof that a managed ID covers the row.
 export function buildOperatorNameCandidates(actors: AuditActorInput[], users: (UserSortInput & { id: number })[]): OperatorNameCandidate[] {
   const userIds = new Set(users.map((user) => user.id));
   const userEmails = new Set(users.map((user) => (user.email || "").trim().toLowerCase()).filter(Boolean));
-  const userNames = new Set(users.map((user) => (user.displayName || "").trim()).filter(Boolean));
   const byKey = new Map<string, OperatorNameCandidate>();
   for (const actor of actors) {
     if (actor.userId != null && userIds.has(actor.userId)) continue;
     const email = (actor.userEmail || "").trim().toLowerCase();
     const name = (actor.actorDisplayName || "").trim();
     if (email && userEmails.has(email)) continue;
-    if (!email && name && userNames.has(name)) continue;
     const key = actorKey(actor);
     if (!key || byKey.has(key)) continue;
     byKey.set(key, { key, displayName: name, email: (actor.userEmail || "").trim() });

@@ -200,6 +200,47 @@ func TestMySQLStoreCreatesAuditLogWithAssetLogicalKey(t *testing.T) {
 	}
 }
 
+// A nullable DATETIME without a default silently hides untimed rows from every date filter.
+func TestMySQLAuditWritesBindCreationTime(t *testing.T) {
+	ctx := context.Background()
+	recorder := newRecordingSQLDriver(t)
+	db, err := sql.Open(recorder.driverName, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	store := NewMySQLStore(db)
+	start := time.Now().Truncate(time.Second)
+	if err := store.RecordAudit(ctx, AuditLog{Action: "monitor.live_view"}); err != nil {
+		t.Fatal(err)
+	}
+	tx, err := db.BeginTx(ctx, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback()
+	if err := store.RecorderForTx(tx).RecordAudit(ctx, AuditLog{Action: "user.update", CreatedAt: time.Unix(1, 0)}); err != nil {
+		t.Fatal(err)
+	}
+	end := time.Now()
+	calls := recorder.calls()
+	if len(calls) != 2 {
+		t.Fatalf("want one direct and one transactional insert, got %d", len(calls))
+	}
+	for i, call := range calls {
+		columns, values, found := strings.Cut(call.query, ") values")
+		if !found || !strings.HasSuffix(strings.TrimSpace(columns), "detail_json, created_at") ||
+			len(call.args) != strings.Count(columns, ",")+1 || strings.Count(values, "?") != len(call.args) {
+			t.Errorf("insert %d must bind created_at after detail_json: %s", i, call.query)
+			continue
+		}
+		at, ok := call.args[len(call.args)-1].Value.(time.Time)
+		if !ok || at.Before(start) || at.After(end) || at.Nanosecond() != 0 {
+			t.Errorf("insert %d: expected server time at whole-second precision, got %v", i, at)
+		}
+	}
+}
+
 func TestAuditLogStoreAdaptersImplementSharedRecorders(t *testing.T) {
 	memoryStore := NewMemoryStore()
 	createdAt := time.Date(2026, time.September, 1, 10, 0, 0, 0, time.UTC)

@@ -25,7 +25,7 @@ it("returns manual logout to the current page and explicit home to home", () => 
   browser(home);
   expect(authEntryPath(null)).toBe(home);
 });
-it("returns an idle-timeout logout to an entry URL carrying the original page", () => {
+it("keeps the original timeout path in this tab, not in the SSO URL", () => {
   const values = new Map<string, string>();
   const storage = {
     getItem: (key: string) => values.get(key) ?? null,
@@ -35,18 +35,21 @@ it("returns an idle-timeout logout to an entry URL carrying the original page", 
   browser(target);
   Object.defineProperty(window, "sessionStorage", { value: storage, configurable: true });
   const logout = new URL(authSessionTimeoutLogoutPath(), "https://lite.sy.soyoung.com");
-  const gateway = new URL(logout.searchParams.get("redirect")!);
-  expect(gateway.searchParams.get("from_uri")).toBe(
-    `https://lite.sy.soyoung.com${home}?return_to=${encodeURIComponent(target)}`,
-  );
+  expect(logout.href).toBe(`https://lite.sy.soyoung.com${home}logout?reason=timeout`);
   const timeoutAuth = { enabled: true, authenticated: false, code: "session_idle_timeout" as const };
   const timeoutEntry = new URL(authEntryPath(timeoutAuth), "https://lite.sy.soyoung.com");
-  const timeoutGateway = new URL(timeoutEntry.searchParams.get("redirect")!);
-  expect(timeoutGateway.searchParams.get("from_uri")).toBe(
-    `https://lite.sy.soyoung.com${home}?return_to=${encodeURIComponent(target)}`,
-  );
+  expect(timeoutEntry.href).toBe(logout.href);
   expect(storage.getItem(pendingAuthReturnPathKey)).toBe(target);
 });
+it.each(["session_idle_timeout", "session_absolute_timeout", "session_reauthentication_required"])(
+  "requests a server-built production return even without tab storage: %s", (code) => {
+    browser(target);
+    Object.defineProperty(window, "sessionStorage", { get: () => { throw new Error("storage blocked"); }, configurable: true });
+    const local = new URL(authEntryPath({ enabled: true, authenticated: false, code }, "lite.soyoung.com"), "https://lite.soyoung.com");
+    expect(local.pathname).toBe(`${home}logout`);
+    expect(local.search).toBe("?reason=timeout");
+  },
+);
 it("consumes the return target after successful authentication", () => {
   const replace = browser(`${home}?return_to=${encodeURIComponent(target)}`);
   expect(consumeAuthReturnPath()).toBe(true);

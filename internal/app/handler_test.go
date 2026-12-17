@@ -167,6 +167,37 @@ func TestTasksUnderConfiguredBasePath(t *testing.T) {
 	}
 }
 
+func TestFrontendEntryRevalidatesWithoutChangingAssetCache(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("FRONTEND_DIR", dir)
+	t.Setenv("APP_BASE_PATH", "/erzhuang-project")
+	for _, file := range []string{"index.html", "main-fingerprint.js"} {
+		if err := os.WriteFile(filepath.Join(dir, file), []byte("sample"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	h := NewHandler()
+	for _, path := range []string{"/erzhuang/", "/erzhuang-project", "/erzhuang-project/", "/erzhuang-project/h5/orgs/12/monitor", "/erzhuang-project/h5/orgs/12/monitor/cameras/34?tab=playback"} {
+		r := httptest.NewRequest(http.MethodGet, path, nil)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		if w.Code != http.StatusOK || w.Header().Get("Cache-Control") != "no-cache" || w.Header().Get("Last-Modified") == "" {
+			t.Errorf("%s: status %d, cache %q, modified %q", path, w.Code, w.Header().Get("Cache-Control"), w.Header().Get("Last-Modified"))
+		}
+		r.Header.Set("If-Modified-Since", w.Header().Get("Last-Modified"))
+		w = httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		if w.Code != http.StatusNotModified || w.Header().Get("Cache-Control") != "no-cache" {
+			t.Errorf("%s: conditional status %d, cache %q", path, w.Code, w.Header().Get("Cache-Control"))
+		}
+	}
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/erzhuang-project/main-fingerprint.js", nil))
+	if w.Code != http.StatusOK || w.Header().Get("Cache-Control") != "" {
+		t.Fatalf("static asset: status %d, cache %q", w.Code, w.Header().Get("Cache-Control"))
+	}
+}
+
 func TestServesFrontendIndexUnderErzhuang(t *testing.T) {
 	frontendDir := t.TempDir()
 	t.Setenv("FRONTEND_DIR", frontendDir)

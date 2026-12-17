@@ -412,16 +412,21 @@ func registerFrontendRoutes(mux *http.ServeMux) {
 
 func frontendHandler(frontendDir string, basePath string) http.Handler {
 	fileServer := http.FileServer(http.Dir(frontendDir))
+	serveEntry := func(w http.ResponseWriter, r *http.Request) {
+		// Each SPA deep link can independently cache a previous build's HTML.
+		w.Header().Set("Cache-Control", "no-cache")
+		http.ServeFile(w, r, frontendPath(frontendDir, "index.html"))
+	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		path := strings.TrimPrefix(r.URL.Path, basePath)
 		path = strings.TrimPrefix(path, "/")
 		if path == "" {
-			http.ServeFile(w, r, frontendPath(frontendDir, "index.html"))
+			serveEntry(w, r)
 			return
 		}
 
 		if _, err := os.Stat(frontendPath(frontendDir, path)); err != nil && filepath.Ext(path) == "" {
-			http.ServeFile(w, r, frontendPath(frontendDir, "index.html"))
+			serveEntry(w, r)
 			return
 		}
 

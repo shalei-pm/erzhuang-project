@@ -17,6 +17,7 @@ describe("OperatorSearchSelect", () => {
   let value: string;
 
   beforeEach(() => {
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);
@@ -29,6 +30,7 @@ describe("OperatorSearchSelect", () => {
   afterEach(async () => {
     await act(async () => root.unmount());
     container.remove();
+    vi.unstubAllGlobals();
   });
 
   async function render() {

@@ -398,7 +398,7 @@ func companyApplicationOrigin(host string) string {
 	case "lite.sy.soyoung.com":
 		return "https://lite.sy.soyoung.com"
 	case "lite.soyoung.com":
-		return "http://lite.soyoung.com"
+		return "https://lite.soyoung.com"
 	default:
 		return ""
 	}
@@ -413,7 +413,14 @@ func (h *Handler) authLogoutHandler(w http.ResponseWriter, r *http.Request) {
 	h.revokeLocalAuthSession(r)
 	h.clearAuthCookie(w, r)
 	if r.Method == http.MethodGet {
-		redirectTo := safeLogoutRedirect(r.Host, r.URL.Query().Get("redirect"))
+		var redirectTo string
+		if r.URL.Query().Get("reason") == "timeout" {
+			// A protected logout can itself pass through SSO. Do not depend on
+			// a nested redirect query surviving that round trip.
+			redirectTo = companyLogoutRedirect(r.Host, "")
+		} else {
+			redirectTo = safeLogoutRedirect(r.Host, r.URL.Query().Get("redirect"))
+		}
 		if redirectTo == "" {
 			redirectTo = normalizeBasePath(os.Getenv("APP_BASE_PATH")) + "/"
 		}
@@ -454,14 +461,32 @@ func (h *Handler) revokeLocalAuthSession(r *http.Request) {
 }
 
 func safeLogoutRedirect(requestHost, value string) string {
+	gateway := logoutGatewayHost(requestHost)
 	parsed, err := url.Parse(value)
-	if err != nil || parsed.Scheme != "https" || parsed.Host != logoutGatewayHost(requestHost) {
+	if err != nil || gateway == "" || parsed.Scheme != "https" || parsed.Host != gateway || parsed.User != nil || parsed.Path != "/api/g/sso/logouttogether" {
 		return ""
 	}
-	if parsed.Path != "/api/g/sso/logouttogether" {
+
+	// Old tabs can still send the HTTP origin or a nested return_to. Rebuild
+	// the gateway destination from the environment, never the supplied host.
+	from, err := url.Parse(parsed.Query().Get("from_uri"))
+	if err != nil || from.User != nil || from.Scheme != "https" || "https://"+from.Host != companyApplicationOrigin(requestHost) {
+		return companyLogoutRedirect(requestHost, "")
+	}
+	from.Scheme, from.Host = "", ""
+	return companyLogoutRedirect(requestHost, from.String())
+}
+
+func companyLogoutRedirect(requestHost, returnPath string) string {
+	gateway := logoutGatewayHost(requestHost)
+	origin := companyApplicationOrigin(requestHost)
+	if gateway == "" || origin == "" {
 		return ""
 	}
-	return parsed.String()
+	host := strings.TrimPrefix(origin, "https://")
+	target := safeAuthReturnPath(returnPath)
+	params := url.Values{"from_host": {host}, "from_uri": {origin + target}}
+	return "https://" + gateway + "/api/g/sso/logouttogether?" + params.Encode()
 }
 
 func logoutGatewayHost(host string) string {

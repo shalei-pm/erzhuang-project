@@ -223,27 +223,21 @@ export function authLogoutPath(hostname = currentHostname()) {
   return companyLogoutPath(hostname, currentAuthReturnPath());
 }
 
-// After an idle timeout the SSO gateway must return to an application entry
-// URL that carries return_to. Returning directly to a protected page can make
-// the gateway fall back to its default home after the next QR login.
+// The gateway gets a stable project home, never a nested business URL.
+// A successful login in this tab can restore its validated path from storage.
 export function authSessionTimeoutLogoutPath(hostname = currentHostname()) {
-  const target = currentAuthReturnPath();
   rememberAuthReturnPath();
-  const entry = `${authBasePath()}/`;
-  const returnURI = target === entry
-    ? `${companySSOOrigin(normalizeCompanyHostname(hostname))}${entry}`
-    : `${companySSOOrigin(normalizeCompanyHostname(hostname))}${entry}?${new URLSearchParams({ return_to: target }).toString()}`;
-  return companyLogoutPath(hostname, target, returnURI);
+  return isCompanySSODomain(hostname) ? `${authBasePath()}/logout?reason=timeout` : `${authBasePath()}/logout`;
 }
 
-function companyLogoutPath(hostname: string, target: string, explicitFromURI?: string) {
+function companyLogoutPath(hostname: string, target: string) {
   if (isCompanySSODomain(hostname)) {
     const normalizedHostname = normalizeCompanyHostname(hostname);
     const origin = companySSOOrigin(normalizedHostname);
     const gatewayOrigin = companySSOGatewayOrigin(normalizedHostname);
     const gatewayParams = new URLSearchParams({
       from_host: normalizedHostname,
-      from_uri: explicitFromURI || `${origin}${target}`,
+      from_uri: `${origin}${target}`,
     });
     const gatewayLogout = `${gatewayOrigin}/api/g/sso/logouttogether?${gatewayParams.toString()}`;
     const localParams = new URLSearchParams({ redirect: gatewayLogout });
@@ -297,7 +291,7 @@ function isCompanySSODomain(hostname: string) {
 function companySSOOrigin(hostname: string) {
   const normalized = normalizeCompanyHostname(hostname);
   if (normalized === "lite.sy.soyoung.com") return "https://lite.sy.soyoung.com";
-  if (normalized === "lite.soyoung.com") return "http://lite.soyoung.com";
+  if (normalized === "lite.soyoung.com") return "https://lite.soyoung.com";
   return "";
 }
 

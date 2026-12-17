@@ -131,7 +131,7 @@ describe("idle session auth helpers", () => {
     expect(isIdleSessionTimeout({ ...error, status: 403 })).toBe(false);
     const auth = authStateFromError(error);
     expect(auth).toMatchObject({ enabled: true, authenticated: false, code });
-    expect(authEntryPath(auth, "lite.sy.soyoung.com")).toContain("logouttogether");
+    expect(authEntryPath(auth, "lite.sy.soyoung.com")).toBe("/erzhuang-project/logout?reason=timeout");
     expect(sessionAuthMessage(code)).toContain("登录");
   });
 
@@ -279,7 +279,7 @@ describe("company SSO logout paths", () => {
     expect(gatewayURL.origin).toBe("https://security.soyoung.com");
     expect(gatewayURL.pathname).toBe("/api/g/sso/logouttogether");
     expect(gatewayURL.searchParams.get("from_host")).toBe("lite.soyoung.com");
-    expect(gatewayURL.searchParams.get("from_uri")).toBe("http://lite.soyoung.com/erzhuang-project/");
+    expect(gatewayURL.searchParams.get("from_uri")).toBe("https://lite.soyoung.com/erzhuang-project/");
   });
 
   it("normalizes the supported test domain without changing its HTTPS return URI", () => {

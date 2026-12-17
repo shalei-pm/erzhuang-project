@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"strings"
 	"testing"
 	"time"
 
@@ -55,8 +56,47 @@ func TestAPISIXSSOLogoutGetCanRedirectToProductionGatewayLogout(t *testing.T) {
 	if recorder.Code != http.StatusFound {
 		t.Fatalf("expected status %d, got %d", http.StatusFound, recorder.Code)
 	}
-	if recorder.Header().Get("Location") != gatewayLogout {
+	// Even a previously opened tab may still send the old HTTP destination.
+	if recorder.Header().Get("Location") != strings.Replace(gatewayLogout, "from_uri=http%3A", "from_uri=https%3A", 1) {
 		t.Fatalf("unexpected redirect location: %s", recorder.Header().Get("Location"))
+	}
+}
+
+func TestTimeoutLogoutBuildsProjectReturnWithoutNestedRedirect(t *testing.T) {
+	t.Setenv("APP_BASE_PATH", "/erzhuang-project")
+	for _, tc := range []struct{ host, gateway string }{
+		{"lite.sy.soyoung.com", "security-test.sy.soyoung.com"}, {"lite.soyoung.com", "security.soyoung.com"},
+	} {
+		for _, suffix := range []string{"", "&redirect=https://other.invalid/&from_uri=/"} {
+			request := httptest.NewRequest(http.MethodGet, "https://"+tc.host+"/erzhuang-project/logout?reason=timeout"+suffix, nil)
+			recorder := httptest.NewRecorder()
+			NewHandler().ServeHTTP(recorder, request)
+			want := "https://" + tc.gateway + "/api/g/sso/logouttogether?from_host=" + tc.host + "&from_uri=" + url.QueryEscape("https://"+tc.host+"/erzhuang-project/")
+			if recorder.Code != http.StatusFound || recorder.Header().Get("Location") != want {
+				t.Errorf("timeout: got %d %q, want 302 %q", recorder.Code, recorder.Header().Get("Location"), want)
+			}
+			if !hasClearedAuthCookie(recorder.Result().Cookies(), authSessionCookieName, "") || !hasClearedAuthCookie(recorder.Result().Cookies(), "sy_sso_token", "") {
+				t.Error("timeout did not clear local cookies")
+			}
+		}
+	}
+}
+
+func TestLogoutGatewayReturnsOnlyToHTTPSProject(t *testing.T) {
+	t.Setenv("APP_BASE_PATH", "/erzhuang-project")
+	const gateway = "https://security.soyoung.com/api/g/sso/logouttogether"
+	const home = "https://lite.soyoung.com/erzhuang-project/"
+	const deep = home + "h5/orgs/12/monitor?tab=playback#time"
+	for _, tc := range []struct{ from, want string }{
+		{"", home}, {"https://lite.soyoung.com/", home}, {"https://lite.sy.soyoung.com/erzhuang-project/", home},
+		{"http://lite.soyoung.com/erzhuang-project/?return_to=%2Ferzhuang-project%2Fh5", home},
+		{home + "logout", home}, {home + "api/auth/me", home}, {deep, deep},
+	} {
+		got := safeLogoutRedirect("lite.soyoung.com", gateway+"?from_host=other&from_uri="+url.QueryEscape(tc.from))
+		u, err := url.Parse(got)
+		if err != nil || u.Query().Get("from_host") != "lite.soyoung.com" || u.Query().Get("from_uri") != tc.want {
+			t.Errorf("from %q: got %q, want %q", tc.from, got, tc.want)
+		}
 	}
 }
 
@@ -64,7 +104,7 @@ func TestCompanyApplicationOriginMatchesEnvironment(t *testing.T) {
 	if got := companyApplicationOrigin("lite.sy.soyoung.com"); got != "https://lite.sy.soyoung.com" {
 		t.Fatalf("test origin = %q", got)
 	}
-	if got := companyApplicationOrigin("lite.soyoung.com"); got != "http://lite.soyoung.com" {
+	if got := companyApplicationOrigin("lite.soyoung.com"); got != "https://lite.soyoung.com" {
 		t.Fatalf("production origin = %q", got)
 	}
 	if got := companyApplicationOrigin("example.com"); got != "" {
@@ -178,7 +218,7 @@ func TestAPISIXSSOLogoutWithoutVerifiedIdentityDoesNotRecordSuccess(t *testing.T
 		if recorder.Code != http.StatusFound {
 			t.Fatalf("token %q: expected status %d, got %d", token, http.StatusFound, recorder.Code)
 		}
-		if recorder.Header().Get("Location") != "https://security-test.sy.soyoung.com/api/g/sso/logouttogether" {
+		if recorder.Header().Get("Location") != "https://security-test.sy.soyoung.com/api/g/sso/logouttogether?from_host=lite.sy.soyoung.com&from_uri=https%3A%2F%2Flite.sy.soyoung.com%2Ferzhuang-project%2F" {
 			t.Fatalf("token %q: unexpected redirect location: %s", token, recorder.Header().Get("Location"))
 		}
 	}

@@ -325,8 +325,8 @@ func insertAuditLog(ctx context.Context, executor auditLogExecer, log AuditLog) 
 		insert into tb_audit_logs (
 			user_id, actor_display_name, user_email, action, entity_type, entity_id,
 			store_id, external_org_id, channel_id, asset_logical_key, ip_address, user_agent, request_id,
-			result, detail_json
-		) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+			result, detail_json, created_at
+		) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 	`,
 		log.UserID,
 		strings.TrimSpace(log.ActorDisplayName),
@@ -343,6 +343,8 @@ func insertAuditLog(ctx context.Context, executor auditLogExecer, log AuditLog) 
 		sanitizeAuditMetadata(log.RequestID, 128),
 		strings.TrimSpace(log.Result),
 		detailJSON,
+		// Bind like the read bounds; legacy DATETIME can lack a default and round fractions into tomorrow.
+		time.Now().Truncate(time.Second),
 	)
 	return err
 }

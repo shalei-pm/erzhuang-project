@@ -7,8 +7,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const browser = await chromium.launch({ ...(process.env.QA_CHROMIUM_EXECUTABLE ? { executablePath: process.env.QA_CHROMIUM_EXECUTABLE } : { channel: "chrome" }), headless: true });
 const localOrigin = process.env.QA_LOCAL_ORIGIN || "http://127.0.0.1:5178";
-const origin = "http://lite.sy.soyoung.com";
-const companyOrigin = "https://lite.sy.soyoung.com";
+const origin = "https://lite.sy.soyoung.com";
 const base = "/erzhuang-project";
 const routes = ["/", "/h5/orgs/10001/monitor"];
 const codes = ["session_idle_timeout", "session_absolute_timeout", "session_reauthentication_required"];
@@ -18,6 +17,7 @@ let checked = 0;
 let activeTest;
 
 async function setup(path, options = {}) {
+  const appOrigin = options.origin || origin;
   const context = await browser.newContext({ viewport: path === "/" ? { width: 1440, height: 900 } : { width: 390, height: 844 } });
   await context.routeWebSocket("**/*", (socket) => socket.close());
   const page = await context.newPage();
@@ -49,11 +49,11 @@ async function setup(path, options = {}) {
     if (url.pathname === `${base}/logout` || url.pathname === `${base}/_/auth/callback`) {
       return route.fulfill({ contentType: "text/html", body: "<main>Intercepted auth navigation</main>" });
     }
-    if (url.origin !== origin) return route.abort();
+    if (url.origin !== appOrigin) return route.abort();
     const response = await route.fetch({ url: localOrigin + url.pathname + url.search });
     return route.fulfill({ response });
   });
-  await page.goto(origin + base + path);
+  await page.goto(appOrigin + base + path);
   activeTest = { page, context, requests, navigations, errors };
   return activeTest;
 }
@@ -83,7 +83,7 @@ try {
       await test.page.waitForURL(code === "session_login_required" ? "**/_/auth/callback?*" : "**/logout?*");
       assert.equal(test.navigations.length, 2);
       if (code === "session_login_required") assert.equal(new URL(test.page.url()).searchParams.get("return_to"), path === "/" ? "h5" : base + path);
-      else assert(test.page.url().includes("logouttogether"));
+      else assert.equal(test.page.url(), `${origin}${base}/logout?reason=timeout`);
       assert(test.requests.every((url) => url.endsWith("/auth/me")));
       assert.deepEqual(test.errors, []);
       await test.context.close();
@@ -119,13 +119,7 @@ try {
       await test.page.getByRole("button", { name: "退出登录" }).waitFor();
       if (status === 401) {
         await test.page.waitForURL("**/logout?*");
-        const logout = new URL(test.page.url());
-        const gateway = new URL(logout.searchParams.get("redirect"));
-        const expectedTarget = path === "/" ? `${base}/` : `${base}${path}`;
-        const expectedFromURI = path === "/"
-          ? `${companyOrigin}${base}/`
-          : `${companyOrigin}${base}/?return_to=${encodeURIComponent(expectedTarget)}`;
-        assert.equal(gateway.searchParams.get("from_uri"), expectedFromURI);
+        assert.equal(test.page.url(), `${origin}${base}/logout?reason=timeout`);
       } else await assertBlocked(test.page);
       assert.equal(test.requests.filter((url) => url.endsWith("/session-status")).length, 1);
       if (status === 503) assert.equal(test.navigations.length, 1);
@@ -136,6 +130,31 @@ try {
   }
 
   const destination = `${base}/h5/orgs/10001/monitor`;
+  // Intercept both company origins. Simulate a completed QR login by visiting
+  // exactly the gateway's from_uri in the same tab, with or without its storage.
+  const production = "https://lite.soyoung.com";
+  for (const keepTabState of [true, false]) {
+    const options = { origin: production, authStatus: 401, auth: { code: "session_idle_timeout" } };
+    const deepLink = `${destination}?tab=playback#time`;
+    const test = await setup(deepLink.slice(base.length), options);
+    await test.page.waitForURL("**/logout?*");
+    assert.equal(test.page.url(), `${production}${base}/logout?reason=timeout`);
+    // The local Go handler's 302 is covered by TestTimeoutLogoutBuildsProjectReturnWithoutNestedRedirect.
+    const entry = `${production}${base}/`;
+    const key = "erzhuang:pending-auth-return-path";
+    assert.equal(await test.page.evaluate((k) => sessionStorage.getItem(k), key), deepLink);
+    if (!keepTabState) await test.page.evaluate((k) => sessionStorage.removeItem(k), key);
+    options.authStatus = 200;
+    options.auth = success;
+    await test.page.goto(entry, { waitUntil: "commit" });
+    await test.page.waitForURL(keepTabState ? production + deepLink : entry);
+    await test.page.getByRole("button", { name: "退出登录" }).waitFor();
+    assert.equal(await test.page.evaluate((k) => sessionStorage.getItem(k), key), null);
+    assert.deepEqual(test.errors, []);
+    await test.context.close();
+    checked++;
+  }
+
   const returned = await setup(`/?return_to=${encodeURIComponent(destination)}`);
   await returned.page.waitForURL(`${origin}${destination}`);
   await returned.page.getByRole("button", { name: "退出登录" }).waitFor();
@@ -149,6 +168,7 @@ try {
   checked++;
 
   const gatewayDroppedReturn = await setup("/");
+  await gatewayDroppedReturn.page.getByRole("button", { name: "系统设置" }).waitFor();
   await gatewayDroppedReturn.page.evaluate((path) => {
     sessionStorage.setItem("erzhuang:pending-auth-return-path", path);
   }, destination);
